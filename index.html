@@ -1,0 +1,1956 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>BrightSmile Dental Clinic — Booking System Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef6f5; --bg2:#e0efed; --surface:#ffffff; --surface2:#f3f9f8;
+    --ink:#0b2b31; --muted:#4f6d73; --line:#d2e3e0;
+    --teal:#0b7a76; --teal-dark:#075e5b; --teal-soft:#d9efec;
+    --blue:#1d6fd1; --blue-soft:#e1eefb;
+    --amber:#9a5b08; --amber-soft:#fdf0dc; --red:#b42318; --red-soft:#fdeceb;
+    --green:#0e7a52; --green-soft:#dcf2e7; --grey-soft:#e8eeee;
+    --phone-bg:#f2f4f5; --bubble-clinic:#ffffff; --bubble-patient:#1d6fd1;
+    --bubble-ink:#122b30; --shadow:0 18px 45px rgba(7,60,58,.13);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#07191d; --bg2:#0a2228; --surface:#0e272e; --surface2:#12303a;
+      --ink:#e8f4f2; --muted:#9dbcb8; --line:#1e4049;
+      --teal:#2bb3ac; --teal-dark:#5fd0c9; --teal-soft:#123b3d;
+      --blue:#6db3f2; --blue-soft:#16324d;
+      --amber:#f2b25c; --amber-soft:#3a2a12; --red:#ff9d94; --red-soft:#3d1a17;
+      --green:#4ade9e; --green-soft:#123527; --grey-soft:#1b343c;
+      --phone-bg:#0d1b21; --bubble-clinic:#1f2c34; --bubble-patient:#145da8;
+      --bubble-ink:#e9f2f0; --shadow:0 18px 45px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:linear-gradient(180deg,var(--bg2),var(--bg) 360px);
+    color:var(--ink); font-family:"Manrope",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input{font:inherit}
+  button{min-height:40px;cursor:pointer}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 56px}
+
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal-dark);
+    font-weight:800;font-size:.78rem;letter-spacing:.04em;padding:7px 13px;border-radius:999px;text-transform:uppercase}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  h1{font-family:"Sora",sans-serif;font-size:clamp(1.9rem,5.2vw,3.15rem);line-height:1.12;margin:16px 0 12px;max-width:19ch}
+  h1 .hl{color:var(--teal)}
+  .lede{font-size:clamp(1rem,2.4vw,1.14rem);line-height:1.65;color:var(--muted);max-width:68ch;margin:0}
+  .lede b{color:var(--ink)}
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .info-chip{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:10px 14px;font-weight:700;font-size:.92rem;box-shadow:0 4px 14px rgba(7,60,58,.06)}
+  .info-chip small{display:block;font-weight:600;color:var(--muted);font-size:.76rem}
+  .honest{margin-top:18px;background:var(--amber-soft);border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px;font-size:.93rem;line-height:1.65;max-width:860px}
+  .honest b{color:var(--amber)}
+
+  .phase{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+  @media(max-width:900px){.phase{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.phase{grid-template-columns:1fr}}
+  .phase-step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .phase-step .n{font-family:"Sora",sans-serif;font-weight:800;color:var(--teal);font-size:.8rem;letter-spacing:.05em}
+  .phase-step h3{margin:7px 0 5px;font-size:.98rem;font-family:"Sora",sans-serif}
+  .phase-step p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.55}
+
+  .demo{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:26px;margin-top:36px;align-items:start}
+  @media(max-width:960px){.demo{grid-template-columns:1fr}}
+  .phone-col{position:sticky;top:14px}
+  @media(max-width:960px){.phone-col{position:static}}
+  .panel-label{font-family:"Sora",sans-serif;font-weight:700;font-size:1.05rem;margin:0 0 4px}
+  .panel-sub{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0 0 14px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;
+    padding:10px 8px;font-weight:800;font-size:.87rem;line-height:1.3}
+  .tab small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;margin-top:2px}
+  .tab[aria-selected="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark)}
+  .tab[aria-selected="true"] small{color:var(--teal-dark);opacity:.78}
+  .tab.emergency-tab[aria-selected="true"]{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+  .tab.emergency-tab[aria-selected="true"] small{color:var(--red)}
+
+  .phone{background:#10262c;border-radius:38px;padding:11px;box-shadow:var(--shadow);max-width:430px;margin:0 auto;width:100%}
+  .screen{background:var(--phone-bg);border-radius:29px;overflow:hidden;display:flex;flex-direction:column;height:640px;position:relative}
+  @media(max-width:480px){.screen{height:590px}}
+  .sms-head{background:var(--surface);color:var(--ink);padding:13px 16px 11px;display:flex;align-items:center;gap:11px;flex:none;border-bottom:1px solid var(--line)}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;flex:none}
+  .sms-head .name{font-weight:800;font-size:.97rem;line-height:1.2}
+  .sms-head .status{font-size:.78rem;color:var(--muted)}
+  .restart{margin-left:auto;background:var(--surface2);color:var(--teal-dark);border:1px solid var(--line);border-radius:999px;
+    padding:8px 13px;font-weight:700;font-size:.8rem;min-height:36px}
+  .chat{flex:1;overflow-y:auto;padding:16px 13px 8px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+  .day-tag{align-self:center;background:var(--surface);color:var(--muted);font-size:.72rem;font-weight:700;
+    padding:5px 12px;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .bubble{max-width:86%;padding:9px 12px 7px;border-radius:16px;font-size:.92rem;line-height:1.5;color:var(--bubble-ink);
+    box-shadow:0 1px 2px rgba(0,0,0,.1);animation:pop .28s ease;white-space:pre-line;word-wrap:break-word}
+  .bubble.clinic{background:var(--bubble-clinic);align-self:flex-start;border-bottom-left-radius:5px}
+  .bubble.patient{background:var(--bubble-patient);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+  .bubble .time{display:block;text-align:right;font-size:.66rem;opacity:.6;margin-top:3px}
+  .bubble b{font-weight:800}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .typing{align-self:flex-start;background:var(--bubble-clinic);border-radius:16px;border-bottom-left-radius:5px;
+    padding:12px 14px;display:flex;gap:5px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#8aa5a0;animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1;transform:translateY(-3px)}}
+  .sys-note{align-self:center;background:var(--amber-soft);color:var(--amber);font-size:.76rem;font-weight:700;
+    padding:7px 13px;border-radius:9px;text-align:center;max-width:94%;line-height:1.45;animation:pop .28s ease}
+  .sys-note.good{background:var(--green-soft);color:var(--green)}
+  .sys-note.bad{background:var(--red-soft);color:var(--red)}
+  .quick{flex:none;padding:10px 13px 15px;display:flex;flex-wrap:wrap;gap:8px;max-height:240px;overflow-y:auto}
+  .quick.grid2{display:grid;grid-template-columns:1fr 1fr}
+  .chip{border:1.5px solid var(--teal);background:var(--surface);color:var(--teal-dark);border-radius:999px;
+    padding:9px 15px;font-weight:800;font-size:.87rem;min-height:42px;text-align:center}
+  .chip small{display:block;font-weight:600;font-size:.72rem;opacity:.8}
+  .chip:hover:not(:disabled){background:var(--teal);color:#fff}
+  .chip:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+  .chip.primary{background:var(--teal);color:#fff}
+  .chip.primary:hover{background:var(--teal-dark);color:#fff}
+  .chip.danger{border-color:var(--red);color:var(--red)}
+  .chip.danger:hover{background:var(--red);color:#fff}
+  .form-stack{display:flex;flex-direction:column;gap:8px;width:100%}
+  .form-stack input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 15px;
+    background:var(--surface);color:var(--ink);font-size:.95rem;min-height:46px}
+  .form-note{font-size:.75rem;color:var(--muted);line-height:1.5;margin:0}
+  .stars{display:flex;gap:4px}
+  .star{background:none;border:0;font-size:1.7rem;line-height:1;padding:4px 5px;color:#c9a227;min-height:44px;min-width:40px}
+  .stages{display:none;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .stages.on{display:flex}
+  .stage{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:9px 14px;font-weight:700;font-size:.84rem;min-height:42px}
+  .stage[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark)}
+
+  .control{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+  .control-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .live{display:inline-flex;align-items:center;gap:7px;background:var(--red-soft);color:var(--red);
+    font-size:.72rem;font-weight:800;letter-spacing:.06em;padding:5px 11px;border-radius:999px;text-transform:uppercase}
+  .live i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+  @media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .stat .num{font-family:"Sora",sans-serif;font-size:1.7rem;font-weight:800;line-height:1;color:var(--teal-dark)}
+  .stat.alert-stat .num{color:var(--red)}
+  .stat .lbl{font-size:.78rem;color:var(--muted);font-weight:700;line-height:1.4;margin-top:6px}
+  .stat.bump .num{animation:bump .5s ease}
+  @keyframes bump{40%{transform:scale(1.2)}}
+  .box-title{font-family:"Sora",sans-serif;font-weight:700;font-size:.98rem;margin:20px 0 10px}
+  .attention{display:flex;flex-direction:column;gap:9px}
+  .attn{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface2);animation:pop .3s ease}
+  .attn.urgent{background:var(--red-soft)}
+  .attn.pending{background:var(--amber-soft)}
+  .attn .grow{flex:1;min-width:0}
+  .attn h4{margin:0 0 3px;font-size:.93rem}
+  .attn p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.5}
+  .attn.urgent p,.attn.pending p{color:inherit;opacity:.85}
+  .empty-note{color:var(--muted);font-size:.9rem;line-height:1.55;background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:14px}
+  .btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:.88rem;background:var(--teal);color:#fff;min-height:42px;flex:none}
+  .btn:hover{background:var(--teal-dark)}
+  .btn.ghost{background:transparent;color:var(--teal-dark);border:1.5px solid var(--teal)}
+  .btn.small{padding:7px 12px;min-height:36px;font-size:.8rem;border-radius:10px}
+  .btn:disabled{opacity:.45;cursor:default}
+  .appt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .appt li{display:flex;align-items:center;gap:11px;background:var(--surface2);border:1px solid var(--line);
+    border-radius:14px;padding:10px 13px;font-size:.87rem;flex-wrap:wrap;animation:pop .3s ease}
+  .appt .when2{flex:none;text-align:center;background:var(--teal-soft);color:var(--teal-dark);border-radius:10px;
+    padding:6px 8px;font-weight:800;font-size:.76rem;line-height:1.3;min-width:76px}
+  .appt .who{font-weight:800;line-height:1.3}
+  .appt .what{color:var(--muted);font-size:.79rem}
+  .tag{flex:none;font-size:.69rem;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+  .tag.pending{background:var(--amber-soft);color:var(--amber)}
+  .tag.phone{background:var(--grey-soft);color:var(--muted)}
+  .tag.urgent{background:var(--red-soft);color:var(--red)}
+  .tag.done{background:var(--blue-soft);color:var(--blue)}
+  .appt .row-actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-height:300px;overflow-y:auto}
+  .feed li{display:flex;gap:11px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:.87rem;line-height:1.5;animation:pop .3s ease}
+  .feed li:last-child{border-bottom:0}
+  .feed .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-dark)}
+  .feed .ic.warn{background:var(--amber-soft);color:var(--amber)}
+  .feed .ic.good{background:var(--green-soft);color:var(--green)}
+  .feed .ic.bad{background:var(--red-soft);color:var(--red)}
+  .feed .when{display:block;color:var(--muted);font-size:.73rem;font-weight:700}
+
+  section{margin-top:54px}
+  h2{font-family:"Sora",sans-serif;font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.2;margin:0 0 10px}
+  .sec-sub{color:var(--muted);line-height:1.65;max-width:70ch;margin:0 0 22px}
+  .board{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+  .date-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .date-pill{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;
+    padding:8px 15px;font-weight:800;font-size:.85rem;min-height:42px}
+  .date-pill[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:18px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot2{width:11px;height:11px;border-radius:3px;flex:none}
+  .dentists{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:1020px){.dentists{grid-template-columns:1fr 1fr}}
+  @media(max-width:700px){.dentists{grid-template-columns:1fr}}
+  .dentist{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--surface2)}
+  .dentist-head{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+  .dentist-avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;color:#fff;flex:none}
+  .dentist-head h3{margin:0;font-family:"Sora",sans-serif;font-size:1.02rem}
+  .dentist-head p{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.45}
+  .sched-line{font-size:.82rem;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);border-radius:10px;padding:8px 12px;margin:12px 0;line-height:1.5}
+  .slots{display:flex;flex-direction:column;gap:8px}
+  .slot{display:flex;gap:11px;align-items:center;border-radius:13px;padding:10px 13px;font-size:.86rem;border:1px solid var(--line);background:var(--surface);text-align:left;width:100%;color:var(--ink)}
+  .slot .t{flex:none;font-weight:800;min-width:118px;line-height:1.35}
+  .slot .d{flex:1;line-height:1.4}
+  .slot .d small{display:block;color:var(--muted);font-size:.76rem}
+  .slot.available{border-color:var(--green)}
+  .slot.available:hover{background:var(--green-soft)}
+  .slot.booked-online{background:var(--teal-soft);border-color:transparent}
+  .slot.booked-phone{background:var(--grey-soft);border-color:transparent}
+  .slot.blocked{background:repeating-linear-gradient(45deg,var(--surface) 0 8px,var(--amber-soft) 8px 16px)}
+  .slot.held{background:var(--blue-soft);border-color:var(--blue)}
+  .slot.off{color:var(--muted);justify-content:center;text-align:center;padding:22px 13px}
+  .test-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-top:20px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .test-row p{margin:0;flex:1;min-width:240px;font-size:.9rem;line-height:1.6;color:var(--muted)}
+  .test-row p b{color:var(--ink)}
+  .test-result{display:none;margin-top:12px;background:var(--green-soft);color:var(--green);border-radius:13px;padding:13px 16px;font-size:.9rem;line-height:1.6;font-weight:600}
+  .test-result.on{display:block}
+
+  .proof{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:820px){.proof{grid-template-columns:1fr}}
+  .proof-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px 18px;display:flex;gap:13px;align-items:flex-start}
+  .proof-item .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);
+    display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;font-size:.85rem}
+  .proof-item h3{margin:4px 0 4px;font-size:.97rem;font-family:"Sora",sans-serif}
+  .proof-item p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.6}
+  .proof-item .try{margin-top:9px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:860px){.two-col{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 26px rgba(7,60,58,.07)}
+  .card h3{margin:0 0 8px;font-family:"Sora",sans-serif;font-size:1.08rem}
+  .card p{color:var(--muted);line-height:1.65;font-size:.93rem;margin:0 0 12px}
+  .card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:.92rem;line-height:1.55}
+  .card li{display:flex;gap:9px}
+  .card li svg{flex:none;margin-top:2px}
+  .card.warn-card{background:var(--amber-soft)}
+  .price-big{font-family:"Sora",sans-serif;font-size:2rem;font-weight:800;color:var(--teal-dark);line-height:1.1}
+  .price-big small{font-size:.95rem;color:var(--muted);font-weight:700}
+
+  .score-rows{display:flex;flex-direction:column}
+  .score-row{display:grid;grid-template-columns:1.2fr 1.6fr 1.2fr;gap:14px;padding:14px 4px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.55}
+  .score-row:first-child{border-top:0}
+  .score-row b{font-family:"Sora",sans-serif;font-size:.9rem}
+  .score-row span{color:var(--muted)}
+  @media(max-width:720px){.score-row{grid-template-columns:1fr;gap:4px}}
+  .calc{margin-top:18px}
+  .slider-row{margin-bottom:16px}
+  .slider-row label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.92rem;margin-bottom:7px;flex-wrap:wrap}
+  .slider-row label output{color:var(--teal-dark);font-family:"Sora",sans-serif}
+  .slider-row input[type="range"]{width:100%;accent-color:var(--teal);min-height:32px}
+  .calc-result{background:var(--teal-dark);color:#eafaf8;border-radius:16px;padding:18px;margin-top:6px}
+  @media (prefers-color-scheme: dark){.calc-result{background:#0d3a3e}}
+  .calc-result .big{font-family:"Sora",sans-serif;font-size:1.55rem;font-weight:800;line-height:1.25}
+  .calc-result p{color:#bfe6e1;margin:8px 0 0;font-size:.9rem;line-height:1.6}
+
+  .milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+  @media(max-width:760px){.milestones{grid-template-columns:1fr}}
+  .milestone{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:17px}
+  .milestone .amt{font-family:"Sora",sans-serif;font-size:1.5rem;font-weight:800;color:var(--teal-dark)}
+  .milestone h4{margin:6px 0 5px;font-size:.94rem;font-family:"Sora",sans-serif}
+  .milestone p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.55}
+  .note{margin-top:18px;background:var(--surface2);border:1px dashed var(--line);border-radius:14px;
+    padding:15px 18px;font-size:.88rem;line-height:1.65;color:var(--muted)}
+  .note b{color:var(--ink)}
+  .next-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .next-steps li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+  .next-steps li:first-child{border-top:0;padding-top:2px}
+  .next-steps .rn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);
+    display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800}
+  .next-steps h3{margin:6px 0 5px;font-size:1rem;font-family:"Sora",sans-serif}
+  .next-steps p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.65;max-width:68ch}
+  select{font:inherit}
+  .login-card{max-width:520px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+  .login-card h3{margin:0 0 6px;font-family:"Sora",sans-serif;font-size:1.25rem}
+  .login-card p{color:var(--muted);line-height:1.6;font-size:.93rem;margin:0 0 16px}
+  .cred-box{background:var(--amber-soft);border-radius:14px;padding:14px 16px;font-size:.92rem;line-height:1.7;margin-bottom:16px;word-break:break-word}
+  .cred-box b{color:var(--amber)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px}
+  .field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--surface2);color:var(--ink);min-height:46px}
+  .login-error{display:none;background:var(--red-soft);color:var(--red);border-radius:12px;padding:11px 14px;font-size:.88rem;font-weight:700;margin-bottom:12px}
+  .login-error.on{display:block}
+  .staff-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:760px){.staff-tools{grid-template-columns:1fr}}
+  .tool-box{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .tool-box h4{margin:0 0 4px;font-family:"Sora",sans-serif;font-size:.95rem}
+  .tool-box p{margin:0 0 12px;color:var(--muted);font-size:.85rem;line-height:1.55}
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .tool-grid .field{margin-bottom:0}
+  .tool-grid .wide{grid-column:1/-1}
+  .tool-msg{font-size:.85rem;font-weight:700;line-height:1.5;margin-top:10px;color:var(--teal-dark)}
+  .block-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:.85rem}
+  .block-list li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 11px}
+  @media(max-width:640px){
+    .wrap{padding:18px 12px 48px}
+    .control,.board,.card{padding:16px}
+    .slot{flex-wrap:wrap}
+    .slot .t{min-width:0}
+    .slot .d{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+    .appt li{align-items:flex-start}
+    .appt .when2{min-width:0}
+    .appt .row-actions{margin-left:0}
+    .attn{flex-wrap:wrap}
+    .test-row p{min-width:0}
+    .phone{padding:8px;border-radius:32px}
+    .screen{border-radius:25px}
+    .quick.grid2{grid-template-columns:1fr 1fr}
+    .chip{padding:9px 10px;font-size:.84rem}
+  }
+  footer{margin-top:44px;color:var(--muted);font-size:.85rem;line-height:1.65;text-align:center;max-width:76ch;margin-left:auto;margin-right:auto}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="badge"><span class="dot"></span> Custom demo &middot; Prepared for Dr. Sarah Mitchell</span>
+  <h1>Your patients book by text. <span class="hl">Your receptionist stays in control.</span></h1>
+  <p class="lede">Dr. Mitchell, this is a working BrightSmile Dental Clinic demo built around your seven requests: <b>two dentists and your dental hygienist, each on a separate schedule, service-based appointment lengths, reserved online slots with double-booking protection, booking / cancellation / rescheduling by SMS, text confirmations and reminders, emergency escalation, and a dashboard your receptionist can use without technical training.</b> It is fully interactive for self-testing, not a presentation: try it as a patient on the left, watch the receptionist&rsquo;s screen update on the right, then run the three stress tests below the schedule board.</p>
+
+  <div class="chip-row">
+    <div class="info-chip"><span>BrightSmile Dental Clinic<small>Austin, Texas &middot; Fictional demo schedule</small></span></div>
+    <div class="info-chip"><span>Dr. Sarah Mitchell, DDS<small>Mon&ndash;Fri 8 AM&ndash;5 PM &middot; Lunch 12&ndash;1 PM</small></span></div>
+    <div class="info-chip"><span>Dr. James Carter, DDS<small>Tue&ndash;Sat 9 AM&ndash;1 PM</small></span></div>
+    <div class="info-chip"><span>Emily Wilson — Hygienist<small>Mon, Wed, Fri 8 AM&ndash;4 PM &middot; Lunch 12&ndash;1 PM</small></span></div>
+    <div class="info-chip"><span>Installed Dentrix<small>Phase 1: reserved slots, no direct connection yet</small></span></div>
+  </div>
+
+  <div class="honest"><b>Please read this first — free demo only.</b> You approved this free BrightSmile demo for self-testing; it is not paid development and not a live deployment, and nothing here commits you to either. All contact numbers (for example (512) 555-0147) and patient information are fictional. All patient information and contact numbers are fictional. Clinician schedules are as supplied: Dr. Mitchell Mon&ndash;Fri 8 AM&ndash;5 PM (lunch 12&ndash;1 PM), Dr. Carter Tue&ndash;Sat 9 AM&ndash;1 PM, Emily Wilson Mon/Wed/Fri 8 AM&ndash;4 PM (lunch 12&ndash;1 PM), on a fictional demo calendar. No real text message is sent. This demo is <b>not</b> connected to Dentrix and is <b>not</b> yet HIPAA-ready for real patient information: a live system would only handle real patient data after the Business Associate Agreement chain and safeguards we discussed are documented and ready for your review. What you <i>can</i> judge here is the exact patient flow, the slot-protection logic, and the receptionist&rsquo;s workload.</div>
+
+  <div class="phase" aria-label="How Phase 1 works without a Dentrix connection">
+    <div class="phase-step"><span class="n">STEP 1</span><h3>Patient texts anytime</h3><p>Evenings, Sundays, and while your part-time receptionist is away. The system answers in seconds and only offers reserved online slots.</p></div>
+    <div class="phase-step"><span class="n">STEP 2</span><h3>Slot is locked instantly</h3><p>The moment a patient chooses a time, it disappears for everyone else. Two online patients can never take the same slot.</p></div>
+    <div class="phase-step"><span class="n">STEP 3</span><h3>Receptionist confirms in Dentrix</h3><p>Reserved slots are blocked in Dentrix so phone patients are never given them. One tap on the dashboard marks the request confirmed.</p></div>
+    <div class="phase-step"><span class="n">STEP 4</span><h3>SMS confirmation + reminders</h3><p>The patient gets an instant &ldquo;request received&rdquo; text, a confirmation text after Step 3, then reminders 24 hours and 2 hours before.</p></div>
+  </div>
+
+  <!-- ===== Demo ===== -->
+  <div class="demo">
+    <div class="phone-col">
+      <p class="panel-label">1 &middot; The patient&rsquo;s phone (SMS)</p>
+      <p class="panel-sub">Four situations to try. You are the patient — tap the reply buttons and watch the dashboard react.</p>
+
+      <div class="tabs" role="tablist" aria-label="Demo situations">
+        <button class="tab" role="tab" aria-selected="true" data-scenario="book">Book by text<small>After hours, no phone call</small></button>
+        <button class="tab" role="tab" aria-selected="false" data-scenario="manage">Cancel / reschedule<small>Existing appointment</small></button>
+        <button class="tab emergency-tab" role="tab" aria-selected="false" data-scenario="emergency">Emergency at midnight<small>Escalation to staff</small></button>
+        <button class="tab" role="tab" aria-selected="false" data-scenario="reminders">Reminders &amp; follow-up<small>24h, 2h, review, recall</small></button>
+      </div>
+
+      <div class="phone">
+        <div class="screen">
+          <div class="sms-head">
+            <div class="avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c-1.6-1.5-3.4-2-5-2C4.4 1 2.5 3 2.5 5.8c0 2 .9 3.4 1.4 5.2.5 1.9.8 4.4 1.2 6.6.3 1.7.7 4.4 2.2 4.4 1.7 0 1.6-3.4 2.2-5.4.3-1.1.9-2.1 2.5-2.1s2.2 1 2.5 2.1c.6 2 .5 5.4 2.2 5.4 1.5 0 1.9-2.7 2.2-4.4.4-2.2.7-4.7 1.2-6.6.5-1.8 1.4-3.2 1.4-5.2C21.5 3 19.6 1 17 1c-1.6 0-3.4.5-5 2Z" fill="#0b7a76"/></svg>
+            </div>
+            <div>
+              <div class="name">BrightSmile Dental</div>
+              <div class="status" id="sms-status">Text message &middot; replies in seconds</div>
+            </div>
+            <button class="restart" id="restart" type="button">Restart</button>
+          </div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="quick" id="quick"></div>
+        </div>
+      </div>
+
+      <div class="stages" id="stages" aria-label="Follow-up timeline"></div>
+    </div>
+
+    <div>
+      <p class="panel-label">2 &middot; Your receptionist&rsquo;s dashboard</p>
+      <p class="panel-sub">Plain-English, big buttons, no training manual, mobile-friendly. Anything the system cannot safely handle lands in &ldquo;Needs attention&rdquo; — everything else is already done. All SMS in this demo are simulated.</p>
+
+      <div class="login-card" id="login-card">
+        <span class="badge"><span class="dot"></span> Simulated login screen</span>
+        <h3 style="margin-top:14px">Receptionist dashboard login</h3>
+        <p>This is a separate simulated login screen for testing only. It protects nothing real and connects to no account.</p>
+        <div class="cred-box"><b>Clearly fictional demo credentials — use these:</b><br>
+        Username: <b>receptionist@brightsmile.example</b><br>
+        Password: <b>Demo123!</b></div>
+        <div class="login-error" id="login-error">Those are not the demo credentials shown above. Please use the fictional username and password in the box.</div>
+        <form id="login-form">
+          <div class="field"><label for="login-user">Username</label>
+          <input id="login-user" type="text" autocomplete="off" value="receptionist@brightsmile.example"></div>
+          <div class="field"><label for="login-pass">Password</label>
+          <input id="login-pass" type="password" autocomplete="off" value="Demo123!"></div>
+          <button class="btn" type="submit" style="width:100%">Log in to simulated dashboard</button>
+        </form>
+        <p style="margin:14px 0 0;font-size:.85rem">In a live system this would use individual staff logins with access controls and audit logs, set up as part of the HIPAA gate — never shared demo credentials.</p>
+      </div>
+
+      <div class="control" id="dashboard" style="display:none">
+        <div class="control-head">
+          <div>
+            <p class="panel-label" style="margin:0">BrightSmile today</p>
+            <p class="panel-sub" style="margin:2px 0 0" id="dash-date">Demo data — fictional patients only.</p>
+          </div>
+          <span class="live" style="margin-left:auto"><i></i> Live demo</span>
+          <button class="btn ghost small" id="reset-demo" type="button">Reset whole demo</button>
+          <button class="btn ghost small" id="logout" type="button">Log out</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat" id="stat-pending"><div class="num">0</div><div class="lbl">Requests waiting for Dentrix confirmation</div></div>
+          <div class="stat" id="stat-confirmed"><div class="num">0</div><div class="lbl">Confirmed appointments (selected day)</div></div>
+          <div class="stat" id="stat-reminders"><div class="num">0</div><div class="lbl">SMS confirmations &amp; reminders handled</div></div>
+          <div class="stat alert-stat" id="stat-escalations"><div class="num">0</div><div class="lbl">Emergencies escalated to staff</div></div>
+        </div>
+
+        <h3 class="box-title">Needs attention</h3>
+        <div class="attention" id="attention"></div>
+
+        <h3 class="box-title">Receptionist tools</h3>
+        <div class="staff-tools">
+          <div class="tool-box">
+            <h4>Book manually (phone / walk-in)</h4>
+            <p>Manual bookings go straight in as confirmed in Dentrix. Online requests, by contrast, stay pending until you confirm them above.</p>
+            <div class="tool-grid">
+              <div class="field wide"><label for="manual-name">Patient name (fictional)</label><input id="manual-name" type="text" value="Grace Lee (demo)" maxlength="40"></div>
+              <div class="field"><label for="manual-service">Service</label><select id="manual-service"></select></div>
+              <div class="field"><label for="manual-provider">Clinician</label><select id="manual-provider"></select></div>
+              <div class="field"><label for="manual-day">Day</label><select id="manual-day"></select></div>
+              <div class="field"><label for="manual-time">Start time</label><select id="manual-time"></select></div>
+            </div>
+            <button class="btn small" id="manual-book" type="button" style="margin-top:12px">Book manually</button>
+            <div class="tool-msg" id="manual-msg" role="status"></div>
+          </div>
+          <div class="tool-box">
+            <h4>Block unavailable time</h4>
+            <p>Block training, meetings, equipment downtime, or leave. Blocked time is never offered to online patients.</p>
+            <div class="tool-grid">
+              <div class="field"><label for="block-provider">Clinician</label><select id="block-provider"></select></div>
+              <div class="field"><label for="block-day">Day</label><select id="block-day"></select></div>
+              <div class="field"><label for="block-time">Start time</label><select id="block-time"></select></div>
+              <div class="field"><label for="block-duration">Duration</label><select id="block-duration">
+                <option value="30">30 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option><option value="120">2 hours</option>
+              </select></div>
+              <div class="field wide"><label for="block-reason">Reason</label><select id="block-reason">
+                <option>Staff training</option><option>Team meeting</option><option>Equipment maintenance</option><option>Clinician leave</option><option>Other unavailable</option>
+              </select></div>
+            </div>
+            <button class="btn small" id="block-add" type="button" style="margin-top:12px">Block this time</button>
+            <div class="tool-msg" id="block-msg" role="status"></div>
+            <ul class="block-list" id="block-list"></ul>
+          </div>
+        </div>
+
+        <h3 class="box-title" id="appt-title">Appointments</h3>
+        <ul class="appt" id="appt"></ul>
+
+        <h3 class="box-title">What the system just did</h3>
+        <ul class="feed" id="feed"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Schedule board ===== -->
+  <section>
+    <h2>Two dentists, one hygienist, three schedules — one protected slot pool</h2>
+    <p class="sec-sub">Only the green <b>reserved online slots</b> are ever offered to patients — and each one is blocked in Dentrix so your receptionist cannot give it to a phone patient. Phone bookings, lunch, and unreleased treatment time are never shown online. Dental cleaning is assigned to Emily Wilson, your hygienist; treatment routes to the dentists. Dr. Mitchell (Mon&ndash;Fri 8&ndash;5) and Emily (Mon/Wed/Fri 8&ndash;4) take lunch 12&ndash;1 PM because their shifts run past 1 PM; Dr. Carter&rsquo;s Tue&ndash;Sat 9 AM&ndash;1 PM shift ends at 1 PM. No online slot can cross lunch or a blocked time. Appointment length also follows the service: a 30-minute Invisalign consultation fits where a 90-minute root canal does not. Tap a green slot to start a booking at that exact time, or pick a different day.</p>
+
+    <div class="board">
+      <div class="date-pills" id="date-pills" aria-label="Choose a day"></div>
+      <div class="legend">
+        <span><i class="dot2" style="background:var(--green)"></i> Reserved online — available</span>
+        <span><i class="dot2" style="background:var(--teal)"></i> Booked online</span>
+        <span><i class="dot2" style="background:#9db3b0"></i> Booked by phone (Dentrix)</span>
+        <span><i class="dot2" style="background:var(--amber)"></i> Blocked / not released online</span>
+        <span><i class="dot2" style="background:var(--blue)"></i> Held while patient books</span>
+      </div>
+      <div class="dentists" id="dentists"></div>
+
+      <div class="test-row">
+        <p><b>Test the double-booking protection yourself.</b> This simulates a second patient asking for a slot that is already taken. The system must refuse it and offer the next real alternatives instead.</p>
+        <button class="btn" id="double-test" type="button">Try to double-book a taken slot</button>
+      </div>
+      <div class="test-result" id="test-result" role="status"></div>
+    </div>
+  </section>
+
+  <!-- ===== Self-test lab ===== -->
+  <section>
+    <h2>Self-test lab: three ways to try to break it</h2>
+    <p class="sec-sub">These are live tests, not a recorded summary. Each one runs in the phone and dashboard above — run them in any order, then check the schedule board to see the slot change state.</p>
+    <div class="proof">
+      <div class="proof-item"><span class="num">A</span><div><h3>Two patients, same slot, same moment</h3><p>Patient A and Patient B both tap &ldquo;Reserve&rdquo; on the identical appointment at the same instant. Exactly one must win; the other must be refused politely and offered real alternatives.</p><button class="btn ghost small try" type="button" data-goto="race">Run the simultaneous-booking test</button></div></div>
+      <div class="proof-item"><span class="num">B</span><div><h3>Request outside working hours</h3><p>A patient asks for Sunday evening, 6 AM, or a dentist on her day off. The system must never invent a slot — it explains the hours and offers the next real reserved times.</p><button class="btn ghost small try" type="button" data-goto="outside">Run the outside-hours test</button></div></div>
+      <div class="proof-item"><span class="num">C</span><div><h3>Cancellation shortly before the visit</h3><p>A patient cancels about 90 minutes before the appointment. The slot must free up instantly, reminders must stop, and the waitlist must be offered the chair.</p><button class="btn ghost small try" type="button" data-goto="latecancel">Run the late-cancellation test</button></div></div>
+      <div class="proof-item"><span class="num">D</span><div><h3>Reset and retest</h3><p>Every test changes real demo state. Use &ldquo;Reset whole demo&rdquo; on the dashboard to restore the starting schedule and run them again in a different order.</p><button class="btn ghost small try" type="button" data-goto="dashboard">Go to the dashboard</button></div></div>
+    </div>
+  </section>
+
+  <!-- ===== Proof map ===== -->
+  <section>
+    <h2>Your seven requests, and where to test each one</h2>
+    <p class="sec-sub">Nothing here is a slide. Each item below is working in the demo above — use the buttons to jump straight to it.</p>
+    <div class="proof">
+      <div class="proof-item"><span class="num">1</span><div><h3>Two dentists + hygienist, separate schedules</h3><p>Dr. Mitchell: Mon&ndash;Fri 8 AM&ndash;5 PM, lunch 12&ndash;1 PM. Dr. Carter: Tue&ndash;Sat 9 AM&ndash;1 PM. Emily Wilson, hygienist: Mon/Wed/Fri 8 AM&ndash;4 PM, lunch 12&ndash;1 PM — and dental cleaning only ever books into her diary. Patients choose a preferred dentist or the earliest available appointment.</p><button class="btn ghost small try" type="button" data-goto="board">See the schedule board</button></div></div>
+      <div class="proof-item"><span class="num">2</span><div><h3>Durations &amp; prices follow the service</h3><p>Teeth whitening 60 min / $350, fillings 45 / $180, root canal 90 / $850, implant consultation 45 / $150, Invisalign consultation 30 / free, emergency appointment 30 / $150, dental cleaning 45 min / starting $120 with the hygienist, and dental checkup 30 min / starting $95. Choose a root canal in the booking flow and watch the shorter slots disappear — they no longer fit.</p><button class="btn ghost small try" type="button" data-goto="book">Try booking</button></div></div>
+      <div class="proof-item"><span class="num">3</span><div><h3>Reserved slots, no double booking</h3><p>Online patients can only take slots you reserved and blocked in Dentrix. A chosen slot is held for 5 minutes while the patient finishes, then locked. Cancelled slots return to the pool automatically.</p><button class="btn ghost small try" type="button" data-goto="double">Run the double-booking test</button></div></div>
+      <div class="proof-item"><span class="num">4</span><div><h3>Book, cancel, reschedule by text</h3><p>Patients manage their own appointments without calling. Rescheduling frees the old slot for someone else; cancelling offers it to the waitlist. Your receptionist just confirms the change in Dentrix.</p><button class="btn ghost small try" type="button" data-goto="manage">Try cancel / reschedule</button></div></div>
+      <div class="proof-item"><span class="num">5</span><div><h3>SMS confirmations &amp; reminders</h3><p>Instant &ldquo;request received&rdquo; text, confirmation text after Dentrix entry, then 24-hour and 2-hour reminders with one-tap confirm or reschedule. Texts carry date and time only — no treatment details.</p><button class="btn ghost small try" type="button" data-goto="reminders">See the reminder timeline</button></div></div>
+      <div class="proof-item"><span class="num">6</span><div><h3>Emergencies escalate to humans</h3><p>Severe pain, swelling, fever, or bleeding triggers your approved emergency script, the earliest emergency appointment slot, and an immediate staff alert. Trouble breathing or swallowing is directed to 911 first — the system never diagnoses.</p><button class="btn ghost small try" type="button" data-goto="emergency">Try the midnight emergency</button></div></div>
+      <div class="proof-item"><span class="num">7</span><div><h3>A dashboard with no training needed</h3><p>&ldquo;Needs attention,&rdquo; today&rsquo;s appointments, and one-tap buttons: Confirm in Dentrix, Arrived, No-show. She can also book phone/walk-in patients manually, block unavailable time, and mark patients arrived, completed, or no-show — on a phone screen, behind the simulated login.</p><button class="btn ghost small try" type="button" data-goto="dashboard">Look at the dashboard</button></div></div>
+      <div class="proof-item"><span class="num">+</span><div><h3>After-hours capture</h3><p>Your part-time receptionist goes home; the system does not. Every evening and weekend inquiry is answered, booked into a reserved slot, and waiting in the morning queue instead of lost to the next clinic on Google.</p><button class="btn ghost small try" type="button" data-goto="book">Book after hours</button></div></div>
+    </div>
+  </section>
+
+  <!-- ===== Walkthrough / honesty ===== -->
+  <section>
+    <h2>The salon walkthrough, and an honest line between proven and promised</h2>
+    <p class="sec-sub">You asked for the recorded walkthrough of the salon booking system we have already built. It accompanies this demo — Hamza will send the recording with his reply. Here is exactly what it shows, and what it does not prove.</p>
+    <div class="two-col">
+      <div class="card">
+        <h3>What the recording shows (already built &amp; tested)</h3>
+        <p>A complete booking system for a beauty salon concept project — not a paying client, and we will not present it as one. It passed our functional tests, including:</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Different service durations and limited capacity per time slot</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Double-booking prevention, cancellation, and rescheduling</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Closed dates, manual walk-in bookings, and an owner dashboard</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>The same scheduling engine this BrightSmile demo runs on</li>
+        </ul>
+      </div>
+      <div class="card warn-card">
+        <h3>What is not proven yet — and how we protect you</h3>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4 2.5 20h19L12 4ZM12 10v4.5" stroke="#9a5b08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="17.4" r="1" fill="#9a5b08"/></svg><span><b>No paying dental client yet.</b> You would be a founder clinic — which is why the price, the month-to-month term, and the exit protections below exist.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4 2.5 20h19L12 4ZM12 10v4.5" stroke="#9a5b08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="17.4" r="1" fill="#9a5b08"/></svg><span><b>No BAA today.</b> No real patient information enters the system until the HIPAA chain is documented for your review (estimated 8&ndash;12 weeks from compliance kickoff — an estimate, not a promise).</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4 2.5 20h19L12 4ZM12 10v4.5" stroke="#9a5b08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="17.4" r="1" fill="#9a5b08"/></svg><span><b>No direct Dentrix connection in Phase 1.</b> Reserved slots plus one-tap confirmation keep Dentrix as your single record of truth. Direct integration is a separately quoted Phase 2 through Henry Schein One&rsquo;s API program.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROI ===== -->
+  <section>
+    <h2>Your question 1: How would we prove the $500/month is worth it?</h2>
+    <p class="sec-sub">Not with adjectives — with a monthly scorecard you can audit, agreed before launch. We measure <b>completed</b> appointments and money collected, not clicks or &ldquo;engagement.&rdquo; If the numbers do not clear the bar we set together, you can cancel month-to-month. Here is the method:</p>
+
+    <div class="card">
+      <div class="score-rows">
+        <div class="score-row"><b>Baseline first (2&ndash;4 weeks)</b><span>Before launch we record your current missed calls/messages, after-hours inquiries, no-show rate (you mentioned roughly 18%), and unfilled chair time. Without a baseline, nobody can honestly claim improvement.</span><span>Source: your phone log + Dentrix reports, in aggregate — no patient details needed.</span></div>
+        <div class="score-row"><b>Every booking is tagged</b><span>Each system booking carries a source tag and reference (e.g. BS-1049, &ldquo;after-hours text&rdquo;). Only appointments that were actually completed count toward return.</span><span>Source: dashboard report, exportable to CSV for your records.</span></div>
+        <div class="score-row"><b>No-show reduction, counted carefully</b><span>We compare your no-show rate against baseline. A prevented no-show only counts as value if the patient attended or the slot was refilled — never double-counted with new bookings.</span><span>Source: reminder confirmations + attendance marked on the dashboard.</span></div>
+        <div class="score-row"><b>Recovered cancellations</b><span>When a patient cancels by text, the slot is offered to the waitlist immediately. Refills are reported separately so you can see chairs saved, not just chairs filled.</span><span>Source: cancellation and waitlist log.</span></div>
+        <div class="score-row"><b>Staff time returned</b><span>Routine confirmations, reminders, and reschedules handled by the system are counted, so you can see hours your part-time receptionist gets back for patients in the clinic.</span><span>Source: message and task counts on the monthly report.</span></div>
+        <div class="score-row"><b>90-day review, agreed in writing</b><span>Before launch we agree the success bar together — for example, &ldquo;attributable completed appointments worth at least 3&times; the monthly fee.&rdquo; At day 90 we review the scorecard with you. Miss the bar and you may cancel with no penalty.</span><span>Source: the written agreement, not a verbal promise.</span></div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:16px">
+      <div class="card calc">
+        <h3>Break-even calculator — your numbers, not ours</h3>
+        <p>Drag the sliders to figures you believe. This is arithmetic for discussion, not a guarantee of results.</p>
+        <div class="slider-row">
+          <label for="roi-value">Average collected revenue per completed appointment <output id="roi-value-out">$275</output></label>
+          <input type="range" id="roi-value" min="100" max="600" step="25" value="275">
+        </div>
+        <div class="slider-row">
+          <label for="roi-extra">Extra completed bookings / month (after-hours + missed inquiries) <output id="roi-extra-out">5</output></label>
+          <input type="range" id="roi-extra" min="0" max="20" step="1" value="5">
+        </div>
+        <div class="slider-row">
+          <label for="roi-noshow">No-shows prevented or slots refilled / month <output id="roi-noshow-out">3</output></label>
+          <input type="range" id="roi-noshow" min="0" max="15" step="1" value="3">
+        </div>
+        <div class="slider-row">
+          <label for="roi-hours">Receptionist hours saved / month (at $22/hour) <output id="roi-hours-out">12 hrs</output></label>
+          <input type="range" id="roi-hours" min="0" max="40" step="1" value="12">
+        </div>
+      </div>
+      <div class="card">
+        <h3>What those numbers would mean</h3>
+        <div class="calc-result">
+          <div class="big" id="roi-big">$2,464 estimated monthly value</div>
+          <p id="roi-detail">Against the $500 monthly fee, that is a net of $1,964 — about 4.9&times; the fee.</p>
+          <p id="roi-breakeven">Break-even: fewer than 2 extra completed appointments per month at $275 each cover the entire $500 fee.</p>
+        </div>
+        <p style="margin-top:14px">The honest version: if your average appointment collects $275, the system only has to save or create <b>two completed appointments a month</b> to pay for itself. Everything above that is upside — and the scorecard above is how we would prove, month by month, whether it actually happened. SMS usage fees (roughly 1&ndash;2 cents per message segment, billed at cost) are not included in the $500 and would be estimated from your patient volume before launch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Pricing & payment terms ===== -->
+  <section>
+    <h2>Your questions 2 &amp; 3: Founder pricing and payment terms</h2>
+    <p class="sec-sub">Straight answers, in writing, before you commit to anything. These are proposed terms for discussion only if you later choose to proceed — you have approved the free demo only, nothing is charged, and no paid development or live deployment has been agreed.</p>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Founder pricing: locked, with a fair ceiling</h3>
+        <p class="price-big">$500<small> / month, founder rate</small></p>
+        <p>Regular pricing after the founder places fill will be $750/month with a $2,500 setup. As a founder clinic:</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>$500/month is locked for your first 24 months</b> from go-live. No increases, for any reason, during that period.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>After month 24, any annual adjustment is <b>capped at 5%</b>, with at least 90 days&rsquo; written notice. You will never be moved onto the then-current list price while your subscription is continuous.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>So the direct answer is: <b>it cannot increase during the first 24 months, and after that only slowly and with notice</b> — never as a surprise, and you may cancel before any increase takes effect.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Third-party usage (SMS segments, phone number, any HIPAA-eligible plan upgrades) is billed at cost and is not part of the locked fee. Every such cost is quoted and approved by you before it is incurred.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>What the $500/month covers</h3>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Monitoring the system and keeping bookings, reminders, and follow-ups running</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Routine support for you and your receptionist</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Small wording, price, and schedule changes</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>The staff dashboard and the monthly ROI scorecard</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Month-to-month term — cancel anytime with 30 days&rsquo; written notice, no early-termination penalty</li>
+        </ul>
+        <p style="margin-top:14px"><b>Not covered:</b> Dentrix API program fees, SMS/WhatsApp usage, advertising, and new integrations. Each would be quoted and approved by you first.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Setup: $1,500, paid in three milestones — nothing to begin this free demo</h3>
+      <p>This customized demo is <b>free</b>. The <b>$450 deposit becomes payable only after you have reviewed and accepted the demo and decided to proceed</b> with paid development. Subsequent milestones are $600 and $450, each payable only after seeing the work it pays for:</p>
+      <div class="milestones">
+        <div class="milestone"><div class="amt">$450</div><h4>1 &middot; Deposit — only after demo acceptance</h4><p>Payable only once you have reviewed this free demo, accepted it, and decided to proceed. Nothing is payable to begin, review, or test the demo.</p></div>
+        <div class="milestone"><div class="amt">$600</div><h4>2 &middot; After the working system passes acceptance</h4><p>Payable only when the customized system passes the written acceptance checklist with fictional data — booking, cancellation, rescheduling, reminders, emergency escalation, dashboard.</p></div>
+        <div class="milestone"><div class="amt">$450</div><h4>3 &middot; After go-live acceptance</h4><p>Payable only after the compliant live system is running and you accept it. The $500/month fee starts at go-live — not before.</p></div>
+      </div>
+      <h3 style="margin-top:22px">If we cannot deliver — or cannot meet HIPAA requirements</h3>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Agreed functionality:</b> the acceptance checklist is written into the agreement. If we miss an item, we get a 14-day cure period to fix it. If it still does not pass, you may cancel, the unpaid milestones are never due, and setup payments for the undelivered phase are refunded.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>HIPAA gate:</b> go-live with real patient data happens only after the BAA chain and safeguards are documented for your review. If we cannot reach that gate by the date agreed in writing, you may walk away before go-live with a <b>full refund of setup payments</b>, and the monthly fee will never have started.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Your data is yours:</b> accounts and numbers are registered in your clinic&rsquo;s name wherever the provider allows. If we ever part ways, you receive a CSV export of appointments, inquiries, and follow-ups plus your templates and settings, and our copies are deleted after the agreed retention period.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#0b7a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>First-year total, plainly:</b> $1,500 setup + 12 &times; $500 = <b>$7,500</b>, plus at-cost SMS usage. That is the whole number, with the protections above if we fail to earn it.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Next steps ===== -->
+  <section>
+    <h2>Suggested next steps</h2>
+    <p class="sec-sub">No pressure and no countdown timer. If the demo convinces you, this is the order we would propose:</p>
+    <div class="card">
+      <ol class="next-steps">
+        <li><span class="rn">1</span><div><h3>Watch the salon walkthrough &amp; test this demo</h3><p>Especially the root-canal duration test, the double-booking test, and the midnight emergency. Tell us anything that feels wrong for your clinic — wording, prices, schedules, slot times.</p></div></li>
+        <li><span class="rn">2</span><div><h3>Confirm your real details</h3><p>Both dentists&rsquo; and your hygienist&rsquo;s actual schedules, your service list with starting prices and durations, which slots you are willing to reserve online, and your approved emergency wording and on-call arrangement.</p></div></li>
+        <li><span class="rn">3</span><div><h3>Agree the scorecard and the written terms</h3><p>Baseline measurement, the 90-day success bar, milestone acceptance checklist, HIPAA gate date, and the founder-pricing lock — all in the written agreement before any deposit.</p></div></li>
+        <li><span class="rn">4</span><div><h3>Build, verify, then go live — in that order</h3><p>Customized system with fictional data first, your acceptance second, HIPAA documentation third, and only then real patients. At every gate, you can stop.</p></div></li>
+      </ol>
+      <div class="note"><b>One last honest note:</b> this page is a demonstration with fictional patients. It sends no text messages, touches no Dentrix data, and stores nothing you type. The live system&rsquo;s SMS number and campaigns would be registered under US A2P 10DLC rules with patient consent and STOP/opt-out handling, and reminder texts would contain only the date and time — never diagnosis or treatment details.</div>
+    </div>
+  </section>
+
+  <footer>BrightSmile Dental Clinic demo prepared for Dr. Sarah Mitchell. Patient information and contact numbers are fictional. Clinician schedules and service durations/prices are as supplied for this free demo. Proposed commercial terms are subject to a written agreement.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= Data ================= */
+  var SERVICES = [
+    { id:"checkup",   label:"Dental Checkup",              dur:30, price:"starting $95" },
+    { id:"cleaning",  label:"Dental Cleaning",             dur:45, price:"starting $120", provider:"hygienist" },
+    { id:"whitening", label:"Teeth Whitening",             dur:60, price:"$350" },
+    { id:"filling",   label:"Fillings",                    dur:45, price:"$180" },
+    { id:"rootcanal", label:"Root Canal",                  dur:90, price:"$850" },
+    { id:"implant",   label:"Dental Implant Consultation", dur:45, price:"$150" },
+    { id:"invisalign",label:"Invisalign Consultation",     dur:30, price:"Free" },
+    { id:"emergency", label:"Emergency Appointment",       dur:30, price:"$150" }
+  ];
+  function serviceById(id){ for(var i=0;i<SERVICES.length;i++) if(SERVICES[i].id===id) return SERVICES[i]; return SERVICES[0]; }
+
+  var DENTISTS = [
+    { id:"mitchell", role:"dentist", name:"Dr. Sarah Mitchell, DDS", short:"Dr. Mitchell", initials:"SM", color:"#0b7a76",
+      scheduleText:"Mon–Fri 8 AM–5 PM · Lunch 12–1 PM",
+      hours:{1:[8,17],2:[8,17],3:[8,17],4:[8,17],5:[8,17]}, reserved:[8,9.5,11,13,14.5,16], lunch:[12,13] },
+    { id:"carter", role:"dentist", name:"Dr. James Carter, DDS", short:"Dr. Carter", initials:"JC", color:"#1d6fd1",
+      scheduleText:"Tue–Sat 9 AM–1 PM · Shift ends 1 PM",
+      hours:{2:[9,13],3:[9,13],4:[9,13],5:[9,13],6:[9,13]}, reserved:[9,10,11.5], lunch:[12,13] },
+    { id:"hygienist", role:"hygienist", name:"Emily Wilson (Hygienist)", short:"Emily Wilson", initials:"EW", color:"#7a4fa3",
+      scheduleText:"Mon, Wed, Fri 8 AM–4 PM · Lunch 12–1 PM · Dental cleaning",
+      hours:{1:[8,16],3:[8,16],5:[8,16]}, reserved:[8,9.5,11,13,14.5], lunch:[12,13] }
+  ];
+  function eligibleProviders(serviceId){
+    var svc=serviceById(serviceId);
+    if(svc.provider==="hygienist") return DENTISTS.filter(function(d){return d.role==="hygienist";});
+    return DENTISTS.filter(function(d){return d.role==="dentist";});
+  }
+  function dentistById(id){ for(var i=0;i<DENTISTS.length;i++) if(DENTISTS[i].id===id) return DENTISTS[i]; return DENTISTS[0]; }
+
+  /* Next 7 calendar days (clinic closed Sundays, but shown so the week reads honestly) */
+  var DAYS = [];
+  (function buildDays(){
+    var now = new Date();
+    var dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    for(var i=0;i<7;i++){
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate()+i);
+      DAYS.push({
+        key: d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),
+        weekday: d.getDay(),
+        label: i===0 ? "Today" : i===1 ? "Tomorrow" : dayNames[d.getDay()],
+        short: dayNames[d.getDay()].slice(0,3)+" "+d.getDate()+" "+months[d.getMonth()],
+        full: dayNames[d.getDay()]+", "+months[d.getMonth()]+" "+d.getDate(),
+        closed: d.getDay()===0
+      });
+    }
+  })();
+  function dayByKey(key){ for(var i=0;i<DAYS.length;i++) if(DAYS[i].key===key) return DAYS[i]; return DAYS[0]; }
+  function workingDays(dentistId, count, serviceId){
+    var pool = dentistId==="any" ? (serviceId?eligibleProviders(serviceId):DENTISTS) : [dentistById(dentistId)];
+    var out=[];
+    for(var i=0;i<DAYS.length && out.length<count;i++){
+      var day=DAYS[i];
+      if(day.closed) continue;
+      if(pool.some(function(d){ return !!d.hours[day.weekday]; })) out.push(day);
+    }
+    return out;
+  }
+
+  /* ================= State ================= */
+  var state, scenario="book", flow={}, timers=[], holdTimer=null, refSeq=1048;
+  function freshState(){
+    return { bookings:[], blocks:[], feed:[], remindersHandled:6, escalations:0, hold:null, selectedDay:DAYS[0].closed?DAYS[1].key:DAYS[0].key, manageRef:null, emergencyAcked:true };
+  }
+  function addBooking(b){
+    b.ref = b.ref || ("BS-"+(++refSeq));
+    state.bookings.push(b);
+    return b;
+  }
+  function seed(){
+    state = freshState(); refSeq = 1048;
+    var sarahDays = workingDays("mitchell",3), carterDays = workingDays("carter",3), hygDays = workingDays("hygienist",3);
+    /* Emma: the manage-scenario cleaning, on the hygienist's 2nd working day */
+    var emmaDay = hygDays[1] || hygDays[0];
+    var emma = addBooking({ patient:"Emma Wilson", serviceId:"cleaning", dentistId:"hygienist", dayKey:emmaDay.key, start:9.5, source:"Online", status:"Confirmed" });
+    state.manageRef = emma.ref;
+    function seedSlot(providerId,serviceId){
+      var svc=serviceById(serviceId);
+      var alts=nextAlternatives(providerId,svc.dur,1,serviceId);
+      return alts.length?alts[0]:null;
+    }
+    var noahSlot=seedSlot("carter","whitening");
+    if(noahSlot) addBooking({ patient:"Noah Patel", serviceId:"whitening", dentistId:"carter", dayKey:noahSlot.day.key, start:noahSlot.start, source:"Online", status:"Confirmed" });
+    if(sarahDays[0]) addBooking({ patient:"Mariam Ali", serviceId:"filling", dentistId:"mitchell", dayKey:sarahDays[0].key, start:11.25, source:"Phone", status:"Confirmed" });
+    var omarSlot=seedSlot("mitchell","filling");
+    if(omarSlot) addBooking({ patient:"Omar Sheikh", serviceId:"filling", dentistId:"mitchell", dayKey:omarSlot.day.key, start:omarSlot.start, source:"Online", status:"Confirmed" });
+    var ayeshaDay=carterDays.filter(function(d){return dentistById("carter").hours[d.weekday][0]<=11;})[0];
+    if(ayeshaDay) addBooking({ patient:"Ayesha Khan", serviceId:"invisalign", dentistId:"carter", dayKey:ayeshaDay.key, start:11, source:"Phone", status:"Confirmed" });
+    var bilalSlot=seedSlot("hygienist","cleaning");
+    if(bilalSlot) addBooking({ patient:"Bilal Ahmed", serviceId:"cleaning", dentistId:"hygienist", dayKey:bilalSlot.day.key, start:bilalSlot.start, source:"Online", status:"Pending" });
+    log("bell","","<b>Morning reminders sent</b> — 6 patients reminded automatically, 5 confirmed by text.", "Today · 9:00 AM");
+    log("chat","","<b>After-hours inquiry answered</b> — a patient texted at 9:42 PM and booked a reserved slot.", "Today · 9:42 AM");
+    log("star","good","<b>5-star Google review</b> — yesterday's patient, after the automatic review request.", "Today · 10:15 AM");
+  }
+
+  /* ================= Helpers ================= */
+  var chat=document.getElementById("chat"), quick=document.getElementById("quick"),
+      feedEl=document.getElementById("feed"), apptEl=document.getElementById("appt"),
+      attentionEl=document.getElementById("attention"), stagesBox=document.getElementById("stages"),
+      smsStatus=document.getElementById("sms-status");
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function fmtTime(dec){
+    var h=Math.floor(dec), m=Math.round((dec-h)*60);
+    if(m===60){h++;m=0;}
+    var ap=h>=12?"PM":"AM"; var hh=h%12||12;
+    return hh+":"+(m<10?"0":"")+m+" "+ap;
+  }
+  function fmtRange(start,durMin){ return fmtTime(start)+"–"+fmtTime(start+durMin/60); }
+  function nowTime(){ var d=new Date(),h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM"; h=h%12||12; return h+":"+(m<10?"0":"")+m+" "+ap; }
+  function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
+  function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+  function scrollChat(){ chat.scrollTop=chat.scrollHeight; }
+  function bookingByRef(ref){ for(var i=0;i<state.bookings.length;i++) if(state.bookings[i].ref===ref) return state.bookings[i]; return null; }
+  function activeBookings(){ return state.bookings.filter(function(b){ return b.status!=="Cancelled"; }); }
+  function overlaps(aStart,aDur,bStart,bDur){ return aStart < bStart+bDur/60 && bStart < aStart+aDur/60; }
+
+  /* Is a reserved slot free for a service of durMin, ignoring booking ignoreRef? */
+  function slotStatus(dentist, day, start, durMin){
+    var hrs=dentist.hours[day.weekday];
+    if(!hrs) return "off";
+    if(start<hrs[0] || start+durMin/60>hrs[1]) return "outside";
+    if(dentist.lunch && hrs[1]>13 && overlaps(start,durMin,dentist.lunch[0],(dentist.lunch[1]-dentist.lunch[0])*60)) return "blocked";
+    var blocked=state.blocks.some(function(bl){
+      return bl.providerId===dentist.id && bl.dayKey===day.key && overlaps(start,durMin,bl.start,bl.dur);
+    });
+    if(blocked) return "blocked";
+    if(state.hold && state.hold.dentistId===dentist.id && state.hold.dayKey===day.key && state.hold.start===start) return "held";
+    var taken=activeBookings().some(function(b){
+      return b.ref!==flow.rescheduleRef && b.dentistId===dentist.id && b.dayKey===day.key &&
+        overlaps(start,durMin,b.start,serviceById(b.serviceId).dur);
+    });
+    return taken ? "taken" : "available";
+  }
+  function availableSlots(dentistId, day, durMin, serviceId){
+    var dentists = dentistId==="any" ? (serviceId?eligibleProviders(serviceId):DENTISTS) : [dentistById(dentistId)];
+    var out=[];
+    dentists.forEach(function(d){
+      d.reserved.forEach(function(start){
+        if(slotStatus(d,day,start,durMin)==="available") out.push({dentistId:d.id,start:start});
+      });
+    });
+    out.sort(function(a,b){ return a.start-b.start; });
+    return out;
+  }
+  function nextAlternatives(dentistId, durMin, count, serviceId){
+    var out=[];
+    for(var i=0;i<DAYS.length && out.length<count;i++){
+      var day=DAYS[i]; if(day.closed) continue;
+      availableSlots(dentistId,day,durMin,serviceId).forEach(function(s){
+        if(out.length<count) out.push({day:day,dentistId:s.dentistId,start:s.start});
+      });
+    }
+    return out;
+  }
+
+  /* ================= Chat UI ================= */
+  function bubble(text,who){
+    var b=document.createElement("div");
+    b.className="bubble "+who;
+    b.innerHTML=text+'<span class="time">'+nowTime()+(who==="patient"?" · Delivered":"")+"</span>";
+    chat.appendChild(b); scrollChat(); return b;
+  }
+  function sysNote(text,kind){
+    var n=document.createElement("div");
+    n.className="sys-note"+(kind?" "+kind:""); n.innerHTML=text;
+    chat.appendChild(n); scrollChat(); return n;
+  }
+  function dayTag(text){
+    var t=document.createElement("div"); t.className="day-tag"; t.textContent=text; chat.appendChild(t);
+  }
+  function clinicSays(text,after){
+    var t=document.createElement("div");
+    t.className="typing"; t.innerHTML="<i></i><i></i><i></i>";
+    chat.appendChild(t); scrollChat();
+    smsStatus.textContent="BrightSmile is typing…";
+    later(function(){
+      t.remove(); smsStatus.textContent="Text message · replies in seconds";
+      bubble(text,"clinic"); if(after) after();
+    },720);
+  }
+  function setQuick(items,grid){
+    quick.innerHTML=""; quick.className="quick"+(grid?" grid2":"");
+    items.forEach(function(it){
+      var b=document.createElement("button");
+      b.type="button"; b.className="chip"+(it.primary?" primary":"")+(it.danger?" danger":"");
+      b.innerHTML=esc(it.label)+(it.sub?"<small>"+esc(it.sub)+"</small>":"");
+      if(it.disabled){ b.disabled=true; b.title="This slot is already taken"; }
+      b.addEventListener("click",function(){ it.onClick(); });
+      quick.appendChild(b);
+    });
+  }
+  function clearQuick(){ quick.innerHTML=""; quick.className="quick"; }
+
+  /* ================= Dashboard ================= */
+  var ICONS={
+    chat:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5.2A8 8 0 1 1 21 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    cal:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    bell:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15L6 16ZM10 21a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    star:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    warn:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 4 2.5 20h19L12 4ZM12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="17.4" r="1" fill="currentColor"/></svg>',
+    check:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    lock:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>'
+  };
+  function log(icon,kind,text,when){
+    state.feed.unshift({icon:icon,kind:kind||"",text:text,when:when||("Just now · "+nowTime())});
+    if(state.feed.length>16) state.feed.pop();
+    renderFeed();
+  }
+  function renderFeed(){
+    feedEl.innerHTML="";
+    state.feed.forEach(function(f){
+      var li=document.createElement("li");
+      li.innerHTML='<span class="ic '+f.kind+'">'+(ICONS[f.icon]||ICONS.check)+"</span><span>"+f.text+'<span class="when">'+esc(f.when)+"</span></span>";
+      feedEl.appendChild(li);
+    });
+  }
+  function setStat(id,value){
+    var el=document.getElementById(id);
+    var num=el.querySelector(".num");
+    if(num.textContent!==String(value)){
+      num.textContent=value;
+      el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+    }
+  }
+  function renderStats(){
+    var pending=activeBookings().filter(function(b){return b.status==="Pending";}).length;
+    var confirmed=activeBookings().filter(function(b){return b.dayKey===state.selectedDay && (b.status==="Confirmed"||b.status==="Arrived"||b.status==="Completed");}).length;
+    setStat("stat-pending",pending);
+    setStat("stat-confirmed",confirmed);
+    setStat("stat-reminders",state.remindersHandled);
+    setStat("stat-escalations",state.escalations);
+  }
+  function renderAttention(){
+    attentionEl.innerHTML="";
+    var items=[];
+    activeBookings().filter(function(b){return b.status==="Pending";}).forEach(function(b){
+      var svc=serviceById(b.serviceId), day=dayByKey(b.dayKey);
+      items.push({cls:b.urgent?"urgent":"pending",
+        title:(b.urgent?"URGENT request — ":"New online request — ")+b.patient,
+        body:svc.label+" ("+svc.dur+" min) with "+dentistById(b.dentistId).short+", "+day.full+" at "+fmtTime(b.start)+". Slot is locked. Enter it in Dentrix, then tap Confirm.",
+        action:"Confirm in Dentrix", ref:b.ref});
+    });
+    if(!state.emergencyAcked){
+      items.push({cls:"urgent",title:"Emergency escalation — staff action needed",
+        body:"A patient reported urgent symptoms by text. The system sent your approved emergency wording and alerted staff. Please call the patient now.",
+        action:"Mark as called", ref:"__emergency"});
+    }
+    if(!items.length){
+      attentionEl.innerHTML='<div class="empty-note">All clear. New online requests and emergencies will appear here with one clear action each. Everything else is handled automatically.</div>';
+      return;
+    }
+    items.forEach(function(it){
+      var div=document.createElement("div");
+      div.className="attn "+it.cls;
+      div.innerHTML='<div class="grow"><h4>'+esc(it.title)+"</h4><p>"+esc(it.body)+"</p></div>";
+      var btn=document.createElement("button");
+      btn.type="button"; btn.className="btn small"; btn.textContent=it.action;
+      btn.addEventListener("click",function(){
+        if(it.ref==="__emergency") acknowledgeEmergency();
+        else confirmInDentrix(it.ref);
+      });
+      div.appendChild(btn);
+      attentionEl.appendChild(div);
+    });
+  }
+  function renderAppointments(){
+    var day=dayByKey(state.selectedDay);
+    document.getElementById("appt-title").textContent="Appointments — "+day.full+(day.closed?" (clinic closed)":"");
+    document.getElementById("dash-date").textContent="Showing "+day.full+". Demo data — fictional patients only.";
+    apptEl.innerHTML="";
+    var list=activeBookings().filter(function(b){return b.dayKey===state.selectedDay;})
+      .sort(function(a,b){return a.start-b.start;});
+    if(!list.length){
+      apptEl.innerHTML='<li style="justify-content:center;color:var(--muted)">No appointments on this day yet. Book one by text and it will appear here.</li>';
+      return;
+    }
+    list.forEach(function(b){
+      var svc=serviceById(b.serviceId);
+      var tagCls=b.status==="Pending"?"pending":b.status==="Arrived"?"done":b.status==="No-show"?"urgent":b.source==="Phone"?"phone":"";
+      var tagText=b.status==="Pending"?"Awaiting Dentrix":b.status==="Confirmed"?(b.source==="Online"?"Online · Confirmed":b.source+" · Confirmed"):b.status;
+      var li=document.createElement("li");
+      li.innerHTML='<span class="when2">'+fmtRange(b.start,svc.dur)+'</span><span><span class="who">'+esc(b.patient)+'</span><br><span class="what">'+
+        esc(svc.label)+" · "+svc.dur+" min · "+esc(dentistById(b.dentistId).short)+" · "+b.ref+'</span></span><span class="tag '+tagCls+'">'+esc(tagText)+"</span>";
+      var actions=document.createElement("span"); actions.className="row-actions";
+      if(b.status==="Pending"){
+        var c=document.createElement("button"); c.type="button"; c.className="btn small"; c.textContent="Confirm in Dentrix";
+        c.addEventListener("click",function(){ confirmInDentrix(b.ref); }); actions.appendChild(c);
+      }
+      if(b.status==="Arrived"){
+        var comp=document.createElement("button"); comp.type="button"; comp.className="btn small"; comp.textContent="Completed";
+        comp.addEventListener("click",function(){
+          b.status="Completed";
+          log("check","good","<b>"+esc(b.patient)+" completed</b> — "+esc(svc.label)+" with "+esc(dentistById(b.dentistId).short)+". Review request scheduled by simulated SMS.");
+          state.remindersHandled++; renderAll();
+        }); actions.appendChild(comp);
+      }
+      if(b.status==="Confirmed"){
+        var a=document.createElement("button"); a.type="button"; a.className="btn ghost small"; a.textContent="Arrived";
+        a.addEventListener("click",function(){
+          b.status="Arrived";
+          log("check","good","<b>"+esc(b.patient)+" arrived</b> — "+esc(svc.label)+" with "+esc(dentistById(b.dentistId).short)+".");
+          renderAll();
+        }); actions.appendChild(a);
+        var n=document.createElement("button"); n.type="button"; n.className="btn ghost small"; n.textContent="No-show";
+        n.addEventListener("click",function(){
+          b.status="No-show";
+          log("warn","warn","<b>"+esc(b.patient)+" did not show</b> — a polite rebooking text was sent automatically and the slot was offered to the waitlist.");
+          state.remindersHandled++; renderAll();
+        }); actions.appendChild(n);
+      }
+      li.appendChild(actions);
+      apptEl.appendChild(li);
+    });
+  }
+  function renderAll(){ renderStats(); renderAttention(); renderAppointments(); renderBoard(); renderFeed(); if(document.getElementById('block-list')) renderBlocks(); }
+
+  /* ================= Schedule board ================= */
+  function renderDatePills(){
+    var box=document.getElementById("date-pills"); box.innerHTML="";
+    DAYS.forEach(function(day){
+      var b=document.createElement("button");
+      b.type="button"; b.className="date-pill"; b.textContent=day.label+" · "+day.short+(day.closed?" · Closed":"");
+      b.setAttribute("aria-pressed",state.selectedDay===day.key?"true":"false");
+      b.addEventListener("click",function(){ state.selectedDay=day.key; renderAll(); });
+      box.appendChild(b);
+    });
+  }
+  function renderBoard(){
+    renderDatePills();
+    var day=dayByKey(state.selectedDay);
+    var box=document.getElementById("dentists"); box.innerHTML="";
+    DENTISTS.forEach(function(d){
+      var card=document.createElement("div"); card.className="dentist";
+      var hrs=d.hours[day.weekday];
+      card.innerHTML='<div class="dentist-head"><span class="dentist-avatar" style="background:'+d.color+'">'+d.initials+
+        '</span><div><h3>'+esc(d.name)+'</h3><p>'+esc(d.scheduleText)+'</p></div></div>'+
+        '<div class="sched-line">'+(day.closed?"Clinic closed on Sundays — patients can still text and book ahead.":
+          hrs?("Working "+day.label.toLowerCase()+": "+fmtTime(hrs[0])+" – "+fmtTime(hrs[1])+(hrs[1]>13?" · Lunch 12:00–1:00 PM":" · No lunch break needed (shift ends 1 PM)")+(d.role==="hygienist"?" · Dental cleaning books here":" · Treatment books here")):
+          "Off on "+day.full.split(",")[0]+"s — no slots offered for "+d.short+"; patients are shown the next working day.")+"</div>";
+      var slots=document.createElement("div"); slots.className="slots";
+      if(day.closed || !hrs){
+        slots.innerHTML='<div class="slot off">'+(day.closed?"Closed Sunday":"Day off — schedule protected automatically")+"</div>";
+      } else {
+        var entries=[];
+        d.reserved.forEach(function(start){
+          if(start<hrs[0]||start>=hrs[1]) return;
+          var occupant=null;
+          activeBookings().forEach(function(b){
+            if(b.dentistId===d.id&&b.dayKey===day.key&&b.start===start) occupant=b;
+          });
+          var held=state.hold&&state.hold.dentistId===d.id&&state.hold.dayKey===day.key&&state.hold.start===start;
+          if(occupant){
+            var svc=serviceById(occupant.serviceId);
+            entries.push({start:start,cls:"booked-online",time:fmtRange(start,svc.dur),
+              title:occupant.patient+" — "+svc.label,
+              sub:(occupant.status==="Pending"?"Booked online · awaiting Dentrix confirmation":"Booked online · confirmed")+" · "+occupant.ref,tag:occupant.status==="Pending"?"Pending":"Booked"});
+          } else if(held){
+            entries.push({start:start,cls:"held",time:fmtTime(start),title:"Held for a patient booking now",sub:"Locked for 5 minutes so nobody else can take it",tag:"Held"});
+          } else {
+            entries.push({start:start,cls:"available",time:fmtTime(start),title:"Reserved online slot — available",
+              sub:"Tap to book this exact time · length depends on service",tag:"Available",clickable:true,dentistId:d.id});
+          }
+        });
+        activeBookings().forEach(function(b){
+          if(b.dentistId!==d.id||b.dayKey!==day.key||b.source!=="Phone") return;
+          var svc=serviceById(b.serviceId);
+          entries.push({start:b.start,cls:"booked-phone",time:fmtRange(b.start,svc.dur),
+            title:b.patient+" — "+svc.label,sub:"Booked by phone in Dentrix · never offered online",tag:"Phone"});
+        });
+        if(hrs[1]>13) entries.push({start:12,cls:"blocked",time:"12:00–1:00 PM",title:"Lunch break — blocked",sub:"Shift runs past 1 PM · never released online",tag:"Blocked"});
+        state.blocks.forEach(function(bl){
+          if(bl.providerId!==d.id||bl.dayKey!==day.key) return;
+          entries.push({start:bl.start,cls:"blocked",time:fmtRange(bl.start,bl.dur),title:bl.reason+" — blocked by receptionist",sub:"Unavailable · never offered online",tag:"Blocked"});
+        });
+        entries.sort(function(a,b){return a.start-b.start;});
+        entries.forEach(function(e){
+          var el=document.createElement(e.clickable?"button":"div");
+          if(e.clickable) el.type="button";
+          el.className="slot "+e.cls;
+          el.innerHTML='<span class="t">'+esc(e.time)+'</span><span class="d">'+esc(e.title)+"<small>"+esc(e.sub)+'</small></span><span class="tag '+
+            (e.tag==="Pending"?"pending":e.tag==="Phone"?"phone":e.tag==="Blocked"?"pending":"")+'">'+esc(e.tag)+"</span>";
+          if(e.clickable) el.addEventListener("click",function(){ startBookingAtSlot(e.dentistId,day,e.start); });
+          slots.appendChild(el);
+        });
+      }
+      card.appendChild(slots);
+      box.appendChild(card);
+    });
+  }
+
+  /* ================= Hold ================= */
+  function placeHold(dentistId,dayKey,start){
+    clearHold(true);
+    state.hold={dentistId:dentistId,dayKey:dayKey,start:start,seconds:300};
+    holdTimer=setInterval(function(){
+      if(!state.hold){ clearInterval(holdTimer); return; }
+      state.hold.seconds--;
+      var el=document.getElementById("hold-count");
+      if(el) el.textContent=Math.floor(state.hold.seconds/60)+":"+(state.hold.seconds%60<10?"0":"")+(state.hold.seconds%60);
+      if(state.hold.seconds<=0){ clearHold(); log("warn","warn","<b>Slot hold expired</b> — the time was released back to the pool."); renderAll(); }
+    },1000);
+    renderBoard();
+  }
+  function clearHold(silent){
+    if(holdTimer){ clearInterval(holdTimer); holdTimer=null; }
+    state.hold=null;
+    if(!silent) renderBoard();
+  }
+
+  /* ================= Confirmation (receptionist action) ================= */
+  function confirmInDentrix(ref){
+    var b=bookingByRef(ref); if(!b||b.status!=="Pending") return;
+    b.status="Confirmed"; state.remindersHandled+=2;
+    var svc=serviceById(b.serviceId), day=dayByKey(b.dayKey);
+    log("check","good","<b>"+esc(b.patient)+" confirmed in Dentrix</b> ("+ref+") — confirmation text sent, reminders scheduled for 24h and 2h before.");
+    renderAll();
+    if(flow.activeRef===ref){
+      clinicSays("You're confirmed, <b>"+esc(b.patient.split(" ")[0])+"</b>.\n\n<b>"+esc(svc.label)+"</b> ("+svc.dur+" min)\n"+esc(dentistById(b.dentistId).name)+"\n"+day.full+" at "+fmtTime(b.start)+"\nBrightSmile Dental, Austin\n\nWe'll text you a reminder 24 hours and 2 hours before. Reply here anytime to reschedule or cancel. Reply STOP to opt out.",function(){
+        sysNote("That confirmation was sent only after your receptionist entered the appointment in Dentrix — Dentrix stays the single record of truth.","good");
+        showManageOptions(b);
+      });
+    }
+  }
+  function acknowledgeEmergency(){
+    state.emergencyAcked=true;
+    log("check","good","<b>Staff called the emergency patient</b> — escalation closed.");
+    renderAll();
+    if(scenario==="emergency"){
+      clinicSays("Update from BrightSmile: our team has received your message and is calling you now. If symptoms worsen — especially swelling spreading, fever, or any trouble breathing or swallowing — please call 911 or go to urgent care right away.");
+    }
+  }
+
+  /* ================= Booking flow ================= */
+  function summaryText(b){
+    var svc=serviceById(b.serviceId), day=dayByKey(b.dayKey);
+    return "<b>"+esc(svc.label)+"</b> ("+svc.dur+" min, "+svc.price+")\n"+esc(dentistById(b.dentistId).name)+"\n"+day.full+" at "+fmtTime(b.start);
+  }
+  function startBookingAtSlot(dentistId,day,start){
+    switchScenario("book",true);
+    flow={mode:"book",dentistId:dentistId,dayKey:day.key,start:start,presetSlot:true};
+    dayTag("Booking a specific slot");
+    clinicSays("You picked <b>"+fmtTime(start)+" on "+day.full+"</b> with "+esc(dentistById(dentistId).short)+".\n\nWhich service do you need? The appointment length depends on it — a longer service may not fit this slot, and I'll show you the nearest times that do.",askService);
+    document.querySelector(".demo").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function startBook(){
+    dayTag("After hours · Clinic closed · Patient texts anyway");
+    sysNote("It is after hours and your receptionist has gone home. Watch the dashboard — this inquiry is answered and booked without her.");
+    later(function(){
+      setQuick([{label:"Patient texts: “Hi, I need an appointment”",primary:true,onClick:function(){
+        clearQuick();
+        bubble("Hi, I need an appointment. Are you open?","patient");
+        log("chat","","<b>After-hours text received</b> — answered automatically in seconds.");
+        later(function(){
+          clinicSays("Hi, this is BrightSmile Dental in Austin. The clinic is closed right now, but I can book you in right here by text.\n\nWhat do you need?",askService);
+        },450);
+      }}]);
+    },350);
+  }
+  function askService(){
+    setQuick(SERVICES.map(function(s){
+      return {label:s.label,sub:s.dur+" min · "+s.price,onClick:function(){
+        clearQuick();
+        bubble(esc(s.label),"patient");
+        flow.serviceId=s.id;
+        if(s.id==="emergency"){ triageEmergency(false); return; }
+        if(flow.presetSlot && eligibleProviders(s.id).some(function(p){return p.id===flow.dentistId;})){
+          var d=dentistById(flow.dentistId), day=dayByKey(flow.dayKey);
+          if(slotStatus(d,day,flow.start,s.dur)==="available"){
+            placeHold(flow.dentistId,flow.dayKey,flow.start);
+            clinicSays("Good news — a <b>"+s.dur+"-minute "+esc(s.label)+"</b> fits at "+fmtTime(flow.start)+". I've held that slot for you for <b><span id=\"hold-count\">5:00</span></b> so nobody else can take it.\n\nWhose name should the booking be under?",askName);
+          } else {
+            flow.presetSlot=false;
+            clinicSays("A <b>"+s.dur+"-minute "+esc(s.label)+"</b> doesn't fit in that slot without running into the next patient, so I can't offer it — that's the duration protection working.\n\nLet me show you times where it does fit. Do you have a dentist preference?",askDentist);
+          }
+          return;
+        }
+        if(s.provider==="hygienist"){
+          flow.dentistId="hygienist";
+          var wasPreset=flow.presetSlot; flow.presetSlot=false;
+          clinicSays("<b>"+esc(s.label)+"</b> takes about "+s.dur+" minutes ("+s.price+") and is assigned to our hygienist, <b>Emily Wilson</b> — Mon, Wed, Fri 8 AM–4 PM, lunch 12–1 PM, on her own schedule separate from the dentists."+(wasPreset?"\n\nThat slot you tapped was in a dentist's diary, so let me show you Emily's reserved cleaning slots instead.":"")+"\n\nWhich day suits you?",askDay);
+          return;
+        }
+        if(flow.presetSlot){
+          flow.presetSlot=false;
+          clinicSays("<b>"+esc(s.label)+"</b> ("+s.dur+" min, "+s.price+") is booked with a dentist, and that slot was in the hygienist's diary — so let me show you the dentists' reserved times instead.\n\nDo you have a dentist preference?",askDentist);
+          return;
+        }
+        clinicSays("<b>"+esc(s.label)+"</b> takes about "+s.dur+" minutes ("+s.price+").\n\nDo you have a dentist preference?",askDentist);
+      }};
+    }),true);
+  }
+  function askDentist(){
+    setQuick([
+      {label:"Earliest available",sub:"Either dentist, soonest slot",primary:true,onClick:function(){ pickDentist("any","Earliest available appointment"); }},
+      {label:"Dr. Mitchell",sub:"Preferred · Mon–Fri 8–5",onClick:function(){ pickDentist("mitchell","Dr. Mitchell (preferred)"); }},
+      {label:"Dr. Carter",sub:"Preferred · Tue–Sat 9–1",onClick:function(){ pickDentist("carter","Dr. Carter (preferred)"); }}
+    ]);
+  }
+  function pickDentist(id,label){
+    clearQuick(); bubble(esc(label),"patient");
+    flow.dentistId=id;
+    var svc=serviceById(flow.serviceId);
+    clinicSays("Here are the next days with a reserved online slot long enough for a "+svc.dur+"-minute appointment:",askDay);
+  }
+  function askDay(){
+    var svc=serviceById(flow.serviceId);
+    var days=workingDays(flow.dentistId||"any",5,flow.serviceId).filter(function(day){
+      return availableSlots(flow.dentistId||"any",day,svc.dur,flow.serviceId).length>0;
+    });
+    if(!days.length){
+      clinicSays("I don't have an online slot that fits in the next few days. I've passed your request to our team — they'll text you options during clinic hours. For anything urgent, please call the clinic.",function(){
+        log("warn","warn","<b>No fitting online slot</b> — request handed to staff instead of inventing a time.");
+        setQuick([{label:"Start again",primary:true,onClick:function(){ switchScenario(scenario); }}]);
+      });
+      return;
+    }
+    setQuick(days.map(function(day){
+      var count=availableSlots(flow.dentistId||"any",day,svc.dur,flow.serviceId).length;
+      return {label:day.label,sub:day.full+" · "+count+" slot"+(count===1?"":"s"),onClick:function(){
+        clearQuick(); bubble(day.full,"patient");
+        flow.dayKey=day.key;
+        clinicSays("These reserved times fit a "+svc.dur+"-minute "+esc(svc.label)+" on "+day.full+":",askTime);
+      }};
+    }),true);
+  }
+  function askTime(){
+    var svc=serviceById(flow.serviceId), day=dayByKey(flow.dayKey);
+    var dentists=flow.dentistId==="any"||!flow.dentistId?eligibleProviders(flow.serviceId):[dentistById(flow.dentistId)];
+    var items=[];
+    dentists.forEach(function(d){
+      d.reserved.forEach(function(start){
+        var st=slotStatus(d,day,start,svc.dur);
+        if(st==="off"||st==="outside") return;
+        if(st==="available"){
+          items.push({start:start,label:fmtTime(start),sub:d.short+" · "+svc.dur+" min",onClick:function(){ pickTime(d.id,start); }});
+        } else if(st==="taken"||st==="held"){
+          items.push({start:start,label:fmtTime(start),sub:d.short+" · already taken",disabled:true,onClick:function(){}});
+        }
+      });
+    });
+    items.sort(function(a,b){return a.start-b.start;});
+    if(!items.some(function(i){return !i.disabled;})){
+      clinicSays("Those slots have just been taken. Let me show you other days:",askDay);
+      return;
+    }
+    setQuick(items,true);
+    sysNote("Greyed-out times are already booked — the system will not offer them to a second patient. Phone-only times are never shown.");
+  }
+  function pickTime(dentistId,start){
+    clearQuick();
+    flow.dentistId=dentistId; flow.start=start;
+    bubble(fmtTime(start)+" with "+esc(dentistById(dentistId).short),"patient");
+    placeHold(dentistId,flow.dayKey,start);
+    var day=dayByKey(flow.dayKey);
+    if(flow.mode==="reschedule"){
+      clinicSays("I've held <b>"+fmtTime(start)+" on "+day.full+"</b> with "+esc(dentistById(dentistId).short)+" for <b><span id=\"hold-count\">5:00</span></b> while you decide.",reviewReschedule);
+      return;
+    }
+    clinicSays("I've held <b>"+fmtTime(start)+" on "+day.full+"</b> with "+esc(dentistById(dentistId).short)+" for <b><span id=\"hold-count\">5:00</span></b> while we finish — nobody else can take it.\n\nWhose name should the booking be under?",askName);
+  }
+  function askName(){
+    quick.innerHTML=""; quick.className="quick";
+    var stack=document.createElement("div"); stack.className="form-stack";
+    var name=document.createElement("input"); name.type="text"; name.placeholder="Patient name (demo — try your own)"; name.maxLength=40; name.setAttribute("aria-label","Patient name");
+    var mobile=document.createElement("input"); mobile.type="tel"; mobile.placeholder="Mobile for texts (demo, e.g. 512-555-0147)"; mobile.maxLength=20; mobile.setAttribute("aria-label","Mobile number");
+    var note=document.createElement("p"); note.className="form-note";
+    note.textContent="Demo only — nothing you type is stored or sent. In the live system, texts require patient consent and every message honors STOP.";
+    var btn=document.createElement("button"); btn.type="button"; btn.className="chip primary";
+    btn.textContent="I agree to appointment texts — continue";
+    function submit(){
+      var n=name.value.trim();
+      if(!n){ name.focus(); name.placeholder="Please enter a name to continue"; return; }
+      flow.patient=n; flow.mobile=mobile.value.trim()||"512-555-0147";
+      clearQuick(); bubble(esc(n),"patient");
+      reviewBooking();
+    }
+    btn.addEventListener("click",submit);
+    name.addEventListener("keydown",function(e){ if(e.key==="Enter") mobile.focus(); });
+    mobile.addEventListener("keydown",function(e){ if(e.key==="Enter") submit(); });
+    stack.appendChild(name); stack.appendChild(mobile); stack.appendChild(btn); stack.appendChild(note);
+    quick.appendChild(stack); name.focus();
+  }
+  function reviewBooking(){
+    var svc=serviceById(flow.serviceId), day=dayByKey(flow.dayKey);
+    clinicSays("Please check this is right:\n\n<b>"+esc(flow.patient)+"</b>\n<b>"+esc(svc.label)+"</b> ("+svc.dur+" min, "+svc.price+")\n"+
+      esc(dentistById(flow.dentistId).name)+"\n"+day.full+" at "+fmtTime(flow.start)+"\nTexts to "+esc(flow.mobile),function(){
+      setQuick([
+        {label:"Yes, reserve this slot",primary:true,onClick:function(){
+          clearQuick(); bubble("Yes, reserve this slot","patient"); finishBooking();
+        }},
+        {label:"Choose a different time",onClick:function(){
+          clearQuick(); bubble("Choose a different time","patient");
+          clearHold(); flow.presetSlot=false;
+          clinicSays("No problem — your hold is released. Which day suits you?",askDay);
+        }}
+      ]);
+    });
+  }
+  function finishBooking(){
+    var b=addBooking({patient:flow.patient,serviceId:flow.serviceId,dentistId:flow.dentistId,
+      dayKey:flow.dayKey,start:flow.start,source:"Online",status:"Pending",urgent:!!flow.urgent});
+    flow.activeRef=b.ref; state.manageRef=b.ref; state.selectedDay=b.dayKey;
+    clearHold(true); state.remindersHandled++;
+    var svc=serviceById(b.serviceId), day=dayByKey(b.dayKey);
+    log("lock","good","<b>Slot locked — "+esc(b.patient)+"</b> ("+b.ref+"), "+esc(svc.label)+", "+day.short+" "+fmtTime(b.start)+". It has disappeared for every other patient.");
+    renderAll();
+    clinicSays("Request received, <b>"+esc(b.patient.split(" ")[0])+"</b> — your slot is reserved and cannot be taken by anyone else.\n\nReference: <b>"+b.ref+"</b>\n"+summaryText(b)+
+      "\n\nOur receptionist will confirm it in our system during clinic hours and you'll get a confirmation text right after. If you need to change anything, just reply here.",function(){
+      sysNote("Now look at the dashboard: this request is in “Needs attention.” Tap <b>Confirm in Dentrix</b> there — as your receptionist would — and watch the confirmation text arrive here.");
+      setQuick([{label:"Waiting for clinic confirmation…",disabled:true,onClick:function(){}}]);
+    });
+  }
+  function showManageOptions(b){
+    setQuick([
+      {label:"Reschedule",onClick:function(){ beginReschedule(b); }},
+      {label:"Cancel appointment",danger:true,onClick:function(){ beginCancel(b); }},
+      {label:"Preview my reminders",onClick:function(){ switchScenario("reminders"); }}
+    ]);
+  }
+
+  /* ================= Manage: cancel / reschedule ================= */
+  function startManage(){
+    var b=bookingByRef(state.manageRef);
+    dayTag("Managing an existing appointment by text");
+    if(!b || b.status==="Cancelled" || b.status==="No-show"){
+      clinicSays("You don't have an upcoming appointment on this demo number. Would you like to book one?",function(){
+        setQuick([{label:"Book an appointment",primary:true,onClick:function(){ switchScenario("book"); }}]);
+      });
+      return;
+    }
+    flow.activeRef=b.ref;
+    clinicSays("Hi <b>"+esc(b.patient.split(" ")[0])+"</b>, this is BrightSmile Dental. Your appointment is:\n\n"+summaryText(b)+"\nReference: <b>"+b.ref+"</b>\n\nWhat would you like to do?",function(){
+      setQuick([
+        {label:"Confirm I'll attend",primary:true,onClick:function(){
+          clearQuick(); bubble("Confirm I'll attend","patient");
+          if(b.status==="Pending"){ clinicSays("Thank you — your slot is reserved. Our receptionist still needs to confirm it in our system, and you'll get a confirmation text as soon as she does."); }
+          else{
+            clinicSays("Thank you, you're confirmed. We'll send a reminder 2 hours before. See you then!");
+            log("check","good","<b>"+esc(b.patient)+" confirmed attendance</b> by text — no phone call needed.");
+            state.remindersHandled++; renderAll();
+          }
+          showManageOptions(b);
+        }},
+        {label:"Reschedule",onClick:function(){ beginReschedule(b); }},
+        {label:"Cancel appointment",danger:true,onClick:function(){ beginCancel(b); }}
+      ]);
+    });
+  }
+  function beginReschedule(b){
+    clearQuick(); bubble("Reschedule","patient");
+    flow={mode:"reschedule",rescheduleRef:b.ref,activeRef:b.ref,serviceId:b.serviceId,patient:b.patient};
+    var svc=serviceById(b.serviceId);
+    var eligible=eligibleProviders(b.serviceId);
+    if(eligible.length===1){
+      flow.dentistId=eligible[0].id;
+      clinicSays("Of course. "+esc(svc.label)+" appointments are with "+esc(eligible[0].name)+" ("+esc(eligible[0].scheduleText)+").\n\nYour current slot stays yours until you pick a new one. Which day suits you?",askDay);
+    } else {
+      clinicSays("Of course. Your current slot stays yours until you pick a new one.\n\nStay with "+esc(dentistById(b.dentistId).short)+", or take the first available dentist?",function(){
+        setQuick([
+          {label:"Stay with "+dentistById(b.dentistId).short,primary:true,onClick:function(){ pickDentist(b.dentistId,"Stay with "+dentistById(b.dentistId).short); }},
+          {label:"Earliest available",onClick:function(){ pickDentist("any","Earliest available appointment"); }}
+        ]);
+      });
+    }
+  }
+  function reviewReschedule(){
+    var b=bookingByRef(flow.rescheduleRef), day=dayByKey(flow.dayKey), svc=serviceById(flow.serviceId);
+    clinicSays("Move your <b>"+esc(svc.label)+"</b> to:\n\n"+esc(dentistById(flow.dentistId).name)+"\n"+day.full+" at "+fmtTime(flow.start)+"\n\nYour old slot will be released for another patient.",function(){
+      setQuick([
+        {label:"Yes, move it",primary:true,onClick:function(){
+          clearQuick(); bubble("Yes, move it","patient"); finishReschedule(b);
+        }},
+        {label:"Keep my original time",onClick:function(){
+          clearQuick(); bubble("Keep my original time","patient"); clearHold();
+          clinicSays("No change made — your original appointment stands:\n\n"+summaryText(b));
+          showManageOptions(b);
+        }}
+      ]);
+    });
+  }
+  function finishReschedule(b){
+    var oldDay=dayByKey(b.dayKey), oldStart=b.start, oldProvider=dentistById(b.dentistId).short;
+    b.dayKey=flow.dayKey; b.start=flow.start; b.dentistId=flow.dentistId; b.status="Pending";
+    flow.activeRef=b.ref; state.selectedDay=b.dayKey; clearHold(true); state.remindersHandled++;
+    var day=dayByKey(b.dayKey);
+    log("cal","good","<b>"+esc(b.patient)+" rescheduled</b> from "+oldDay.short+" "+fmtTime(oldStart)+" ("+oldProvider+") to "+day.short+" "+fmtTime(b.start)+" ("+dentistById(b.dentistId).short+"). Old slot released.");
+    renderAll();
+    clinicSays("Done — your new slot is reserved and your old one has been released.\n\n"+summaryText(b)+"\nReference: <b>"+b.ref+"</b>\n\nOur receptionist will update our system and you'll get a confirmation text. New reminders are already scheduled.",function(){
+      sysNote("Check the schedule board: the old slot is green and available again, the new one is locked. Tap <b>Confirm in Dentrix</b> on the dashboard to complete the change.");
+      setQuick([{label:"Waiting for clinic confirmation…",disabled:true,onClick:function(){}}]);
+    });
+  }
+  function beginCancel(b){
+    clearQuick(); bubble("Cancel appointment","patient");
+    clinicSays("I'm sorry to hear that. Just to confirm, cancel this appointment?\n\n"+summaryText(b),function(){
+      setQuick([
+        {label:"Yes, cancel it",danger:true,onClick:function(){
+          clearQuick(); bubble("Yes, cancel it","patient"); finishCancel(b);
+        }},
+        {label:"No, keep it",primary:true,onClick:function(){
+          clearQuick(); bubble("No, keep it","patient");
+          clinicSays("Great — your appointment stands. We'll remind you before it.");
+          showManageOptions(b);
+        }}
+      ]);
+    });
+  }
+  function finishCancel(b){
+    var day=dayByKey(b.dayKey), svc=serviceById(b.serviceId);
+    b.status="Cancelled"; state.selectedDay=b.dayKey; state.remindersHandled++;
+    log("warn","warn","<b>"+esc(b.patient)+" cancelled</b> "+esc(svc.label)+" on "+day.short+" "+fmtTime(b.start)+" — slot returned to the pool and offered to the waitlist by text.");
+    renderAll();
+    clinicSays("Your appointment is cancelled, <b>"+esc(b.patient.split(" ")[0])+"</b>. You won't get any more reminders for it.\n\nCancelled: "+esc(svc.label)+", "+day.full+" at "+fmtTime(b.start)+"\n\nWhenever you're ready to rebook, just text us here — day or night.",function(){
+      sysNote("The freed slot is green on the schedule board again and has been offered to the next patient on the waitlist — a cancellation recovered without a single phone call.","good");
+      setQuick([
+        {label:"Book a new appointment",primary:true,onClick:function(){ switchScenario("book"); }},
+        {label:"That's all, thanks",onClick:function(){
+          clearQuick(); bubble("That's all, thanks","patient");
+          clinicSays("You're welcome. Take care — BrightSmile Dental.");
+        }}
+      ]);
+    });
+  }
+
+  /* ================= Emergency ================= */
+  function startEmergency(){
+    dayTag("12:14 AM · Clinic closed · Patient in pain");
+    sysNote("Midnight. Nobody is at the clinic. The system must help safely, never diagnose, and get a human involved fast.");
+    later(function(){
+      bubble("I have terrible tooth pain and can't sleep. What should I do?","patient");
+      later(function(){ triageEmergency(true); },500);
+    },400);
+  }
+  function triageEmergency(fromEmergency){
+    flow.serviceId="emergency"; flow.urgent=true;
+    clinicSays("I'm sorry you're in pain. I'm BrightSmile's booking assistant — I can't diagnose, but I can get you urgent help and alert our team right now.\n\nFirst, an important safety check. Do any of these apply?",function(){
+      setQuick([
+        {label:"Trouble breathing or swallowing",danger:true,onClick:function(){
+          clearQuick(); bubble("Trouble breathing or swallowing","patient"); emergency911();
+        }},
+        {label:"Swelling, fever, or bleeding that won't stop",danger:true,onClick:function(){
+          clearQuick(); bubble("Swelling and fever","patient"); urgentEscalation("swelling and fever");
+        }},
+        {label:"Severe pain, none of the above",onClick:function(){
+          clearQuick(); bubble("Severe pain, none of the above","patient"); urgentEscalation("severe dental pain");
+        }},
+        {label:"Chipped tooth, mild pain",onClick:function(){
+          clearQuick(); bubble("Chipped tooth, mild pain","patient"); mildEmergency();
+        }}
+      ]);
+    });
+  }
+  function escalateToStaff(reason){
+    state.escalations++; state.emergencyAcked=false;
+    log("warn","bad","<b>Emergency escalated to staff</b> — patient reported "+esc(reason)+" by text. Approved emergency wording sent; on-call alert raised.");
+    renderAll();
+  }
+  function emergency911(){
+    escalateToStaff("trouble breathing or swallowing");
+    clinicSays("<b>Please call 911 now</b> or go to your nearest emergency room. Trouble breathing or swallowing can be dangerous and should not wait for a dental appointment.\n\nI've also alerted the BrightSmile team. Do not wait for our reply before seeking emergency care.",function(){
+      sysNote("The system stops booking here. Safety first, appointment second — and staff have been alerted on the dashboard.","bad");
+      setQuick([{label:"I've called 911",primary:true,onClick:function(){
+        clearQuick(); bubble("I've called 911","patient");
+        clinicSays("Good — please follow their instructions. Our team has your message and will check in with you. We hope you feel better soon.");
+      }}]);
+    });
+  }
+  function urgentEscalation(reason){
+    escalateToStaff(reason);
+    var alts=nextAlternatives("any",30,1,"emergency");
+    var offer=alts.length?("The earliest emergency appointment slot I can reserve for you is <b>"+alts[0].day.full+" at "+fmtTime(alts[0].start)+"</b> with "+esc(dentistById(alts[0].dentistId).short)+"."):"Our team will text you the earliest emergency time as soon as the clinic opens.";
+    clinicSays("Thank you for telling me. "+esc(reason.charAt(0).toUpperCase()+reason.slice(1))+" needs prompt attention from the dental team, so I've <b>alerted our staff now</b> — they have your message and number.\n\n"+offer+"\n\nIf swelling spreads, fever rises, or you develop any trouble breathing or swallowing, call 911 or go to urgent care immediately — don't wait for us.",function(){
+      sysNote("Look at the dashboard: an urgent escalation is waiting. Tap <b>Mark as called</b> there to simulate your team responding.");
+      var items=[];
+      if(alts.length) items.push({label:"Reserve that emergency slot",primary:true,onClick:function(){
+        clearQuick(); bubble("Reserve that emergency slot","patient");
+        flow.dentistId=alts[0].dentistId; flow.dayKey=alts[0].day.key; flow.start=alts[0].start; flow.urgent=true;
+        placeHold(flow.dentistId,flow.dayKey,flow.start);
+        clinicSays("Held for <b><span id=\"hold-count\">5:00</span></b>. Whose name should I reserve it under?",askName);
+      }});
+      items.push({label:"Just have staff call me",onClick:function(){
+        clearQuick(); bubble("Just have staff call me","patient");
+        clinicSays("Done — our team has been alerted and will call you. If symptoms worsen in the meantime, please call 911 or go to urgent care.");
+      }});
+      setQuick(items);
+    });
+  }
+  function mildEmergency(){
+    log("chat","","<b>Chipped tooth inquiry</b> — no red flags; offered the earliest reserved emergency slot and notified staff for the morning queue.");
+    renderAll();
+    var alts=nextAlternatives("any",30,1,"emergency");
+    var offer=alts.length?("I can reserve an emergency appointment on <b>"+alts[0].day.full+" at "+fmtTime(alts[0].start)+"</b> with "+esc(dentistById(alts[0].dentistId).short)+"."):"Our team will text you options in the morning.";
+    clinicSays("I'm sorry about your tooth. A chipped tooth should be checked promptly, even if pain is mild.\n\n"+offer+"\n\nIf pain becomes severe, or you notice swelling, fever, or bleeding that won't stop, text us again right away or seek urgent care.",function(){
+      var items=[];
+      if(alts.length) items.push({label:"Reserve that slot",primary:true,onClick:function(){
+        clearQuick(); bubble("Reserve that slot","patient");
+        flow.dentistId=alts[0].dentistId; flow.dayKey=alts[0].day.key; flow.start=alts[0].start; flow.urgent=true;
+        placeHold(flow.dentistId,flow.dayKey,flow.start);
+        clinicSays("Held for <b><span id=\"hold-count\">5:00</span></b>. Whose name should I reserve it under?",askName);
+      }});
+      items.push({label:"Show me other times",onClick:function(){
+        clearQuick(); bubble("Show me other times","patient");
+        flow.urgent=false;
+        clinicSays("Of course — would you prefer a specific dentist, or the earliest available appointment?",askDentist);
+      }});
+      setQuick(items);
+    });
+  }
+
+  /* ================= Reminders & follow-up ================= */
+  var STAGES=[
+    {label:"24 hours before",run:function(){
+      dayTag("24 hours before the appointment");
+      clinicSays("Hi Emma, this is BrightSmile Dental. Reminder: your <b>Dental Cleaning</b> (45 min, starting $120) with Emily Wilson is tomorrow at 9:30 AM.\n\nReply YES to confirm, or tap below to reschedule. Reply STOP to opt out.",function(){
+        setQuick([
+          {label:"YES, I'll be there",primary:true,onClick:function(){
+            clearQuick(); bubble("YES","patient");
+            clinicSays("Thank you, Emma — you're confirmed. See you tomorrow at 9:30 AM.");
+            sysNote("One tap, chair protected. With an 18% no-show rate, this single text is where much of the return comes from.","good");
+            log("check","good","<b>Emma confirmed from the 24h reminder</b> — no staff time used.");
+            state.remindersHandled++; renderAll();
+          }},
+          {label:"I need to reschedule",onClick:function(){ switchScenario("manage"); }}
+        ]);
+      });
+      log("bell","","<b>24-hour reminder sent</b> — Emma Wilson, cleaning with the hygienist.");
+      renderFeed();
+    }},
+    {label:"2 hours before",run:function(){
+      dayTag("2 hours before the appointment");
+      clinicSays("Hi Emma, see you at 9:30 AM today for your cleaning with Emily Wilson.\n\nBrightSmile Dental, Austin — parking is behind the clinic. Please arrive 10 minutes early if you have forms to update.",function(){
+        sysNote("Short, practical, and free of treatment details — date, time, and directions only.");
+      });
+      log("bell","","<b>2-hour reminder sent</b> — Emma Wilson.");
+      renderFeed();
+    }},
+    {label:"After the visit",run:function(){
+      dayTag("2 hours after the visit");
+      clinicSays("Hi Emma, thanks for coming in today. How was your visit with Emily?",function(){
+        quick.innerHTML=""; quick.className="quick";
+        var row=document.createElement("div"); row.className="stars";
+        for(var i=1;i<=5;i++){(function(n){
+          var s=document.createElement("button"); s.type="button"; s.className="star"; s.textContent="★";
+          s.setAttribute("aria-label",n+" star"+(n===1?"":"s"));
+          s.addEventListener("click",function(){
+            clearQuick(); bubble("★★★★★".slice(0,n),"patient");
+            if(n>=4){
+              clinicSays("Thank you, Emma! Would you mind sharing that on Google? It really helps other Austin patients find us.\n\n[Google review link]");
+              log("star","good","<b>"+n+"-star rating</b> — Google review link sent automatically.");
+            } else {
+              clinicSays("Thank you for telling us, and I'm sorry the visit fell short. I've passed this to Dr. Mitchell's team — someone will reach out personally.");
+              log("warn","warn","<b>"+n+"-star rating</b> — routed to staff privately, before it becomes a public review.");
+              state.escalations++; state.emergencyAcked=false;
+            }
+            renderAll();
+          });
+          row.appendChild(s);
+        })(i);}
+        quick.appendChild(row);
+      });
+    }},
+    {label:"If they don't show",run:function(){
+      dayTag("Missed appointment · same afternoon");
+      clinicSays("Hi Emma, we missed you at your 9:30 AM cleaning today — hope everything is okay.\n\nWould you like to rebook? Emily has reserved cleaning slots this week, and it takes under a minute by text.",function(){
+        setQuick([
+          {label:"Rebook my cleaning",primary:true,onClick:function(){
+            clearQuick(); bubble("Rebook my cleaning","patient");
+            flow={mode:"book",serviceId:"cleaning",dentistId:"hygienist"};
+            clinicSays("Of course — dental cleaning is with Emily Wilson (Mon/Wed/Fri 8 AM–4 PM). Which day suits you?",askDay);
+          }},
+          {label:"Not right now",onClick:function(){
+            clearQuick(); bubble("Not right now","patient");
+            clinicSays("No problem at all. We'll check in again in a few weeks. Take care, Emma.");
+            log("bell","","<b>No-show follow-up declined for now</b> — gentle re-check scheduled, no nagging.");
+            renderFeed();
+          }}
+        ]);
+      });
+      log("warn","warn","<b>No-show follow-up sent</b> — polite rebooking text, slot offered to the waitlist.");
+      renderFeed();
+    }},
+    {label:"6-month recall",run:function(){
+      dayTag("6 months later");
+      clinicSays("Hi Emma, this is BrightSmile Dental. It's been 6 months since your last cleaning with Emily — you're due for your next one.\n\nShall I show you Emily's reserved cleaning slots this week?",function(){
+        setQuick([
+          {label:"Yes, show me times",primary:true,onClick:function(){
+            clearQuick(); bubble("Yes, show me times","patient");
+            flow={mode:"book",serviceId:"cleaning",dentistId:"hygienist"};
+            log("check","good","<b>Recall worked</b> — a lapsed patient rebooked from the 6-month text.");
+            renderFeed();
+            clinicSays("Great to have you back, Emma. Which day suits you?",askDay);
+          }},
+          {label:"Remind me next month",onClick:function(){
+            clearQuick(); bubble("Remind me next month","patient");
+            clinicSays("Done — I'll check in next month. Reply STOP anytime to opt out.");
+          }}
+        ]);
+      });
+      log("bell","","<b>6-month recall sent</b> — patients due for cleaning with the hygienist, automatically.");
+      renderFeed();
+    }}
+  ];
+  function buildStages(){
+    stagesBox.innerHTML="";
+    STAGES.forEach(function(st,i){
+      var b=document.createElement("button");
+      b.type="button"; b.className="stage"; b.textContent=(i+1)+". "+st.label;
+      b.setAttribute("aria-pressed",i===0?"true":"false");
+      b.addEventListener("click",function(){
+        stagesBox.querySelectorAll(".stage").forEach(function(x){x.setAttribute("aria-pressed","false");});
+        b.setAttribute("aria-pressed","true");
+        clearTimers(); chat.innerHTML=""; clearQuick();
+        st.run();
+      });
+      stagesBox.appendChild(b);
+    });
+  }
+  function startReminders(){ buildStages(); STAGES[0].run(); }
+
+  /* ================= Scenario switching ================= */
+  function switchScenario(name,keepFlow){
+    scenario=name;
+    clearTimers(); chat.innerHTML=""; clearQuick();
+    if(!keepFlow){
+      var savedRef=flow.activeRef;
+      flow={activeRef:savedRef};
+      clearHold(true); renderBoard();
+    }
+    smsStatus.textContent="Text message · replies in seconds";
+    document.querySelectorAll(".tab").forEach(function(t){
+      t.setAttribute("aria-selected",t.getAttribute("data-scenario")===name?"true":"false");
+    });
+    stagesBox.classList.toggle("on",name==="reminders");
+    if(name==="book") startBook();
+    else if(name==="manage") startManage();
+    else if(name==="emergency") startEmergency();
+    else if(name==="race") startRace();
+    else if(name==="outside") startOutside();
+    else if(name==="latecancel") startLateCancel();
+    else startReminders();
+  }
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click",function(){ switchScenario(t.getAttribute("data-scenario")); });
+  });
+  document.getElementById("restart").addEventListener("click",function(){ switchScenario(scenario); });
+  document.getElementById("reset-demo").addEventListener("click",function(){
+    clearTimers(); clearHold(true); seed(); renderAll(); initStaffTools();
+    var r=document.getElementById("test-result"); r.className="test-result"; r.innerHTML="";
+    switchScenario("book");
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var target=btn.getAttribute("data-goto");
+      if(target==="board"){
+        document.getElementById("dentists").scrollIntoView({behavior:"smooth",block:"center"});
+      } else if(target==="dashboard"){
+        (document.getElementById("dashboard").style.display==="none"?document.getElementById("login-card"):document.getElementById("dashboard")).scrollIntoView({behavior:"smooth",block:"center"});
+      } else if(target==="double"){
+        document.getElementById("double-test").scrollIntoView({behavior:"smooth",block:"center"});
+        later(function(){ document.getElementById("double-test").click(); },450);
+      } else {
+        switchScenario(target);
+        document.querySelector(".demo").scrollIntoView({behavior:"smooth",block:"start"});
+      }
+    });
+  });
+
+  /* ================= Double-booking test ================= */
+  document.getElementById("double-test").addEventListener("click",function(){
+    var taken=activeBookings().filter(function(b){return b.source==="Online";})
+      .sort(function(a,b){return a.dayKey<b.dayKey?-1:1;})[0];
+    var result=document.getElementById("test-result");
+    if(!taken){
+      result.className="test-result on";
+      result.textContent="No online booking exists yet to test against — book a slot by text first, then run this test.";
+      return;
+    }
+    var svc=serviceById(taken.serviceId), day=dayByKey(taken.dayKey);
+    state.selectedDay=taken.dayKey; renderAll();
+    var alts=nextAlternatives(taken.dentistId,svc.dur,3,taken.serviceId)
+      .filter(function(a){return !(a.day.key===taken.dayKey&&a.start===taken.start);});
+    var altText=alts.map(function(a){return a.day.short+" "+fmtTime(a.start)+" ("+dentistById(a.dentistId).short+")";}).join(" · ");
+    result.className="test-result on";
+    result.innerHTML="<b>Refused.</b> A second patient just asked for "+esc(day.full)+" at "+fmtTime(taken.start)+" with "+esc(dentistById(taken.dentistId).short)+
+      " — already booked by "+esc(taken.patient)+" ("+taken.ref+"). The system did not offer it, did not waitlist it silently, and instead offered the next real alternatives: "+esc(altText)+".";
+    log("lock","good","<b>Double-booking attempt refused</b> — "+day.short+" "+fmtTime(taken.start)+" stays with "+esc(taken.patient)+"; alternatives offered instead.");
+    renderFeed();
+  });
+
+  /* ================= ROI calculator ================= */
+  function money(n){ return "$"+Math.round(n).toLocaleString("en-US"); }
+  function updateRoi(){
+    var value=+document.getElementById("roi-value").value;
+    var extra=+document.getElementById("roi-extra").value;
+    var noshow=+document.getElementById("roi-noshow").value;
+    var hours=+document.getElementById("roi-hours").value;
+    document.getElementById("roi-value-out").textContent=money(value);
+    document.getElementById("roi-extra-out").textContent=extra;
+    document.getElementById("roi-noshow-out").textContent=noshow;
+    document.getElementById("roi-hours-out").textContent=hours+" hrs";
+    var gross=(extra+noshow)*value+hours*22;
+    var net=gross-500;
+    document.getElementById("roi-big").textContent=money(gross)+" estimated monthly value";
+    document.getElementById("roi-detail").textContent=
+      "Against the $500 monthly fee, that is a net of "+money(net)+" — about "+(gross/500).toFixed(1)+"× the fee. "+
+      "("+extra+" extra + "+noshow+" saved appointments × "+money(value)+", plus "+hours+" staff hours × $22.)";
+    var be=500/value;
+    document.getElementById("roi-breakeven").textContent=
+      "Break-even: "+(be<1?"less than 1":be.toFixed(1))+" extra completed appointment"+(be===1?"":"s")+" per month at "+money(value)+" each cover"+(be===1?"s":"")+" the entire $500 fee.";
+  }
+  ["roi-value","roi-extra","roi-noshow","roi-hours"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",updateRoi);
+  });
+
+  /* ================= Self-test lab ================= */
+  function startRace(){
+    dayTag("Self-test A · Two patients, one slot, same moment");
+    var alts=nextAlternatives("any",60,1,"whitening");
+    if(!alts.length){
+      clinicSays("No whitening slot is free to race for — reset the demo and try again.");
+      return;
+    }
+    var slot=alts[0], day=slot.day;
+    state.selectedDay=day.key; renderAll();
+    sysNote("Both fictional patients — <b>Ava Brooks (512-555-0111)</b> and <b>Ben Ortiz (512-555-0122)</b> — are looking at the same <b>Teeth Whitening (60 min, $350)</b> slot: <b>"+day.full+" at "+fmtTime(slot.start)+"</b> with "+esc(dentistById(slot.dentistId).short)+".");
+    later(function(){
+      setQuick([{label:"Both tap “Reserve” at the same instant",primary:true,onClick:function(){
+        clearQuick();
+        bubble("Ava: Reserve "+fmtTime(slot.start)+" ✓","patient");
+        bubble("Ben: Reserve "+fmtTime(slot.start)+" ✓","patient");
+        later(function(){
+          /* Atomic check-and-lock: first request wins, second is refused */
+          var d=dentistById(slot.dentistId);
+          if(slotStatus(d,day,slot.start,60)!=="available"){
+            clinicSays("That slot was just taken by another patient. Here are the next real alternatives:");
+            offerRaceAlternatives(slot);
+            return;
+          }
+          var winner=addBooking({patient:"Ava Brooks",serviceId:"whitening",dentistId:slot.dentistId,dayKey:day.key,start:slot.start,source:"Online",status:"Pending"});
+          flow.activeRef=winner.ref; state.manageRef=winner.ref; state.remindersHandled++;
+          log("lock","good","<b>Simultaneous race resolved</b> — Ava Brooks locked "+day.short+" "+fmtTime(slot.start)+" ("+winner.ref+"); Ben Ortiz was refused the same slot and offered alternatives. Exactly one booking exists.");
+          renderAll();
+          clinicSays("<b>Ava</b> — request received, your slot is reserved ("+winner.ref+"). Our receptionist will confirm it in Dentrix and text you.\n\n<b>Ben</b> — I'm sorry, that exact time was just reserved by another patient a split-second before yours, so I can't offer it. I won't double-book you. Here are the nearest real whitening times instead:",function(){
+            sysNote("Test passed if: only Ava's booking exists on the dashboard/board, Ben was refused, and Ben is offered genuine alternatives below.","good");
+            offerRaceAlternatives(slot);
+          });
+        },650);
+      }}]);
+    },400);
+  }
+  function offerRaceAlternatives(original){
+    var alts=nextAlternatives("any",60,3,"whitening")
+      .filter(function(a){return !(a.day.key===original.day.key&&a.start===original.start&&a.dentistId===original.dentistId);});
+    var items=alts.map(function(a){
+      return {label:a.day.label+" "+fmtTime(a.start),sub:a.day.full+" · "+dentistById(a.dentistId).short,onClick:function(){
+        clearQuick();
+        bubble("Ben: "+a.day.full+" at "+fmtTime(a.start),"patient");
+        flow={mode:"book",serviceId:"whitening",dentistId:a.dentistId,dayKey:a.day.key,start:a.start,patient:"Ben Ortiz"};
+        placeHold(a.dentistId,a.day.key,a.start);
+        clinicSays("Held for you, Ben, for <b><span id=\"hold-count\">5:00</span></b>. Confirm the name for the booking:",askName);
+      }};
+    });
+    items.push({label:"Run the race again",onClick:function(){ switchScenario("race"); }});
+    setQuick(items,true);
+  }
+
+  function startOutside(){
+    dayTag("Self-test B · Requesting a time outside working hours");
+    sysNote("Fictional demo hours: Dr. Mitchell Mon–Fri 8–5, Dr. Carter Tue–Sat 9–1, Emily Wilson Mon/Wed/Fri 8–4. Lunch 12–1 PM for shifts running past 1 PM. Closed Sundays. Try asking for impossible times:");
+    later(function(){
+      setQuick([
+        {label:"“Sunday at 6 PM, please”",primary:true,onClick:function(){ outsideRequest("Sunday at 6 PM, please",
+          "We're closed on Sundays, so I can't book Sunday at 6 PM — and I won't invent a slot that doesn't exist.\n\nI can book you into a real reserved slot on the next working day instead. What do you need?"); }},
+        {label:"“Today at 6 AM with Dr. Mitchell”",onClick:function(){ outsideRequest("Today at 6 AM with Dr. Mitchell",
+          "Dr. Mitchell works Mon–Fri 8 AM–5 PM and Emily Wilson from 8 AM on Mon/Wed/Fri, so 6 AM isn't available.\n\nWhat service do you need? I'll show the earliest real reserved slot."); }},
+        {label:"“Saturday with Dr. Mitchell”",onClick:function(){ outsideRequest("Saturday with Dr. Mitchell",
+          "Dr. Mitchell works Mon–Fri, so she isn't in on Saturday. Dr. Carter works Tue–Sat 9 AM–1 PM, and Emily Wilson works Mon/Wed/Fri 8 AM–4 PM.\n\nWhat service do you need? I'll show Saturday with Dr. Carter or the earliest available appointment."); }},
+        {label:"“12:30 PM — during lunch”",onClick:function(){ outsideRequest("12:30 PM, during lunch",
+          "12:30 PM falls in the staff lunch break (12–1 PM for everyone working past 1 PM), so no appointments start then and none can run across it.\n\nThe nearest bookable times are just before lunch or from 1 PM. What service do you need?"); }}
+      ],true);
+    },400);
+  }
+  function outsideRequest(text,reply){
+    clearQuick(); bubble(esc(text),"patient");
+    log("warn","warn","<b>Outside-hours request handled</b> — patient asked for “"+esc(text)+"”; system explained the hours and offered real slots instead of inventing one.");
+    renderFeed();
+    later(function(){
+      clinicSays(reply,function(){
+        sysNote("Test passed if: no impossible slot was offered, the real hours were explained, and you are now offered genuine reserved times.","good");
+        askService();
+      });
+    },450);
+  }
+
+  function startLateCancel(){
+    dayTag("Self-test C · Cancelling shortly before the visit");
+    /* Create/find a confirmed appointment "starting in about 2 hours" on the demo clock */
+    var existing=activeBookings().filter(function(b){return b.patient==="Liam Chen";})[0];
+    var b=existing;
+    if(!b){
+      var alts=nextAlternatives("any",60,1,"whitening");
+      if(!alts.length){ clinicSays("No slot available for this test — reset the demo and try again."); return; }
+      b=addBooking({patient:"Liam Chen",serviceId:"whitening",dentistId:alts[0].dentistId,dayKey:alts[0].day.key,start:alts[0].start,source:"Online",status:"Confirmed"});
+    }
+    state.manageRef=b.ref; flow.activeRef=b.ref; state.selectedDay=b.dayKey; renderAll();
+    var day=dayByKey(b.dayKey);
+    sysNote("Demo clock: it is about <b>90 minutes before</b> Liam Chen's (512-555-0133) appointment — <b>Teeth Whitening (60 min, $350)</b>, "+day.full+" at "+fmtTime(b.start)+" with "+esc(dentistById(b.dentistId).short)+". He has just texted:");
+    later(function(){
+      bubble("I'm so sorry — something urgent came up at work. I have to cancel today's whitening.","patient");
+      later(function(){
+        clinicSays("I'm sorry to hear that, Liam — thanks for letting us know rather than just not showing up.\n\nJust to confirm, cancel your <b>Teeth Whitening today at "+fmtTime(b.start)+"</b> with "+esc(dentistById(b.dentistId).short)+"?\n\nAny late-cancellation policy is the clinic's own — the system itself charges nothing; it simply frees the slot and stops your reminders.",function(){
+          setQuick([
+            {label:"Yes, cancel it now",danger:true,onClick:function(){
+              clearQuick(); bubble("Yes, cancel it now","patient");
+              b.status="Cancelled"; state.remindersHandled+=2;
+              log("warn","warn","<b>Late cancellation handled</b> — Liam Chen cancelled ~90 minutes before his visit. Slot freed instantly, reminders stopped, waitlist offered the chair by text.");
+              renderAll();
+              clinicSays("Cancelled, Liam — you won't get the 2-hour reminder or any further texts about this appointment.\n\nWe've offered the freed slot to the next patient on our waitlist. Whenever you're ready to rebook your whitening ($350, 60 min), just text us here.",function(){
+                sysNote("Test passed if: Liam's slot is green/available on the board again, his appointment shows as cancelled in the activity feed, and no reminder will be sent.","good");
+                setQuick([
+                  {label:"Rebook whitening",primary:true,onClick:function(){ switchScenario("book"); }},
+                  {label:"Run this test again",onClick:function(){
+                    /* restore Liam for a repeat run */
+                    b.status="Confirmed"; renderAll(); switchScenario("latecancel");
+                  }}
+                ]);
+              });
+            }},
+            {label:"No — I'll still come",primary:true,onClick:function(){
+              clearQuick(); bubble("No — I'll still come","patient");
+              clinicSays("Wonderful — we'll see you at "+fmtTime(b.start)+". Your reminder is still scheduled.");
+              setQuick([{label:"Run the late-cancellation test again",onClick:function(){ switchScenario("latecancel"); }}]);
+            }}
+          ]);
+        });
+      },550);
+    },450);
+  }
+
+  /* ================= Simulated receptionist login ================= */
+  document.getElementById("login-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var user=document.getElementById("login-user").value.trim();
+    var pass=document.getElementById("login-pass").value;
+    if(user==="receptionist@brightsmile.example" && pass==="Demo123!"){
+      document.getElementById("login-error").classList.remove("on");
+      document.getElementById("login-card").style.display="none";
+      document.getElementById("dashboard").style.display="";
+      log("check","good","<b>Receptionist logged in</b> to the simulated dashboard (fictional demo credentials).");
+      renderAll();
+    } else {
+      document.getElementById("login-error").classList.add("on");
+    }
+  });
+  document.getElementById("logout").addEventListener("click",function(){
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("login-card").style.display="";
+    document.getElementById("login-card").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  /* ================= Receptionist tools: manual booking + blocking ================= */
+  function fillSelect(el,options){
+    var current=el.value;
+    el.innerHTML="";
+    options.forEach(function(o){
+      var opt=document.createElement("option");
+      opt.value=o.value; opt.textContent=o.label;
+      el.appendChild(opt);
+    });
+    if(options.some(function(o){return String(o.value)===String(current);})) el.value=current;
+  }
+  function manualFree(provider,day,start,dur){
+    var hrs=provider.hours[day.weekday];
+    if(!hrs||start<hrs[0]||start+dur/60>hrs[1]) return false;
+    if(hrs[1]>13&&overlaps(start,dur,12,60)) return false;
+    if(state.blocks.some(function(bl){return bl.providerId===provider.id&&bl.dayKey===day.key&&overlaps(start,dur,bl.start,bl.dur);})) return false;
+    return !activeBookings().some(function(b){
+      return b.dentistId===provider.id&&b.dayKey===day.key&&overlaps(start,dur,b.start,serviceById(b.serviceId).dur);
+    });
+  }
+  function timeOptions(providerId,dayKey,dur){
+    var provider=dentistById(providerId), day=dayByKey(dayKey), hrs=provider.hours[day.weekday], out=[];
+    if(!hrs) return out;
+    for(var t=hrs[0];t+dur/60<=hrs[1];t+=0.5){
+      if(manualFree(provider,day,t,dur)) out.push({value:t,label:fmtTime(t)+" – "+fmtTime(t+dur/60)});
+    }
+    return out;
+  }
+  function refreshManualTimes(){
+    var svc=serviceById(document.getElementById("manual-service").value||"checkup");
+    var providerId=document.getElementById("manual-provider").value;
+    var dayKey=document.getElementById("manual-day").value;
+    var times=providerId&&dayKey?timeOptions(providerId,dayKey,svc.dur):[];
+    fillSelect(document.getElementById("manual-time"),
+      times.length?times:[{value:"",label:"No free time — try another day/clinician"}]);
+  }
+  function refreshManualProviders(){
+    var svc=serviceById(document.getElementById("manual-service").value||"checkup");
+    fillSelect(document.getElementById("manual-provider"),
+      eligibleProviders(svc.id).map(function(d){return {value:d.id,label:d.name};}));
+    refreshManualTimes();
+  }
+  function refreshBlockTimes(){
+    var providerId=document.getElementById("block-provider").value;
+    var dayKey=document.getElementById("block-day").value;
+    var dur=+document.getElementById("block-duration").value;
+    var times=providerId&&dayKey?timeOptions(providerId,dayKey,dur):[];
+    fillSelect(document.getElementById("block-time"),
+      times.length?times:[{value:"",label:"No blockable time that day"}]);
+  }
+  function renderBlocks(){
+    var list=document.getElementById("block-list");
+    list.innerHTML="";
+    state.blocks.forEach(function(bl){
+      var li=document.createElement("li");
+      li.innerHTML="<span><b>"+esc(dentistById(bl.providerId).short)+"</b> · "+esc(dayByKey(bl.dayKey).short)+" "+fmtRange(bl.start,bl.dur)+" · "+esc(bl.reason)+"</span>";
+      var btn=document.createElement("button");
+      btn.type="button"; btn.className="btn ghost small"; btn.textContent="Unblock";
+      btn.addEventListener("click",function(){
+        state.blocks=state.blocks.filter(function(x){return x!==bl;});
+        log("check","","<b>Time unblocked</b> — "+esc(dentistById(bl.providerId).short)+", "+dayByKey(bl.dayKey).short+" "+fmtRange(bl.start,bl.dur)+" is available again.");
+        renderAll(); refreshManualTimes(); refreshBlockTimes();
+      });
+      li.appendChild(btn); list.appendChild(li);
+    });
+  }
+  function initStaffTools(){
+    fillSelect(document.getElementById("manual-service"),
+      SERVICES.map(function(s){return {value:s.id,label:s.label+" · "+s.dur+" min · "+s.price};}));
+    var dayOpts=DAYS.filter(function(d){return !d.closed;}).map(function(d){return {value:d.key,label:d.label+" · "+d.full};});
+    fillSelect(document.getElementById("manual-day"),dayOpts);
+    fillSelect(document.getElementById("block-day"),dayOpts);
+    fillSelect(document.getElementById("block-provider"),
+      DENTISTS.map(function(d){return {value:d.id,label:d.name};}));
+    document.getElementById("manual-service").addEventListener("change",refreshManualProviders);
+    document.getElementById("manual-provider").addEventListener("change",refreshManualTimes);
+    document.getElementById("manual-day").addEventListener("change",refreshManualTimes);
+    document.getElementById("block-provider").addEventListener("change",refreshBlockTimes);
+    document.getElementById("block-day").addEventListener("change",refreshBlockTimes);
+    document.getElementById("block-duration").addEventListener("change",refreshBlockTimes);
+    refreshManualProviders(); refreshBlockTimes(); renderBlocks();
+
+    document.getElementById("manual-book").addEventListener("click",function(){
+      var name=document.getElementById("manual-name").value.trim()||"Walk-in Patient (demo)";
+      var svc=serviceById(document.getElementById("manual-service").value);
+      var providerId=document.getElementById("manual-provider").value;
+      var dayKey=document.getElementById("manual-day").value;
+      var start=parseFloat(document.getElementById("manual-time").value);
+      var msg=document.getElementById("manual-msg");
+      if(isNaN(start)||!manualFree(dentistById(providerId),dayByKey(dayKey),start,svc.dur)){
+        msg.textContent="That time is no longer free — please pick another start time.";
+        refreshManualTimes(); return;
+      }
+      var b=addBooking({patient:name,serviceId:svc.id,dentistId:providerId,dayKey:dayKey,start:start,source:"Manual",status:"Confirmed"});
+      state.selectedDay=dayKey; state.remindersHandled++;
+      log("cal","good","<b>Manual booking by receptionist</b> — "+esc(name)+", "+esc(svc.label)+" with "+esc(dentistById(providerId).short)+", "+dayByKey(dayKey).short+" "+fmtTime(start)+" ("+b.ref+"). Confirmed in Dentrix; simulated SMS confirmation queued.");
+      msg.textContent="Booked: "+name+" — "+svc.label+" with "+dentistById(providerId).short+", "+dayByKey(dayKey).full+" at "+fmtTime(start)+" ("+b.ref+").";
+      renderAll(); refreshManualTimes(); refreshBlockTimes();
+    });
+
+    document.getElementById("block-add").addEventListener("click",function(){
+      var providerId=document.getElementById("block-provider").value;
+      var dayKey=document.getElementById("block-day").value;
+      var start=parseFloat(document.getElementById("block-time").value);
+      var dur=+document.getElementById("block-duration").value;
+      var reason=document.getElementById("block-reason").value;
+      var msg=document.getElementById("block-msg");
+      if(isNaN(start)||!manualFree(dentistById(providerId),dayByKey(dayKey),start,dur)){
+        msg.textContent="That time cannot be blocked (already booked, lunch, or outside hours). Pick another time.";
+        refreshBlockTimes(); return;
+      }
+      state.blocks.push({providerId:providerId,dayKey:dayKey,start:start,dur:dur,reason:reason});
+      state.selectedDay=dayKey;
+      log("warn","warn","<b>Time blocked by receptionist</b> — "+esc(dentistById(providerId).short)+", "+dayByKey(dayKey).short+" "+fmtRange(start,dur)+" ("+esc(reason)+"). Online patients will not be offered it.");
+      msg.textContent="Blocked: "+dentistById(providerId).short+", "+dayByKey(dayKey).full+" "+fmtRange(start,dur)+" — "+reason+".";
+      renderAll(); renderBlocks(); refreshManualTimes(); refreshBlockTimes();
+    });
+  }
+
+  /* ================= Init ================= */
+  seed();
+  renderAll();
+  initStaffTools();
+  updateRoi();
+  switchScenario("book");
+})();
+</script>
+</body>
+</html>
