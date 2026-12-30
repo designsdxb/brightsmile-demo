@@ -76,9 +76,9 @@
   @media(max-width:960px){.phone-col{position:static}}
   .panel-label{font-family:"Sora",sans-serif;font-weight:700;font-size:1.05rem;margin:0 0 4px}
   .panel-sub{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0 0 14px}
-  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:16px}
   .tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;
-    padding:10px 8px;font-weight:800;font-size:.87rem;line-height:1.3}
+    padding:10px 8px;font-weight:800;font-size:.87rem;line-height:1.3;min-width:0;overflow-wrap:break-word}
   .tab small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;margin-top:2px}
   .tab[aria-selected="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark)}
   .tab[aria-selected="true"] small{color:var(--teal-dark);opacity:.78}
@@ -114,12 +114,15 @@
   .sys-note.good{background:var(--green-soft);color:var(--green)}
   .sys-note.bad{background:var(--red-soft);color:var(--red)}
   .quick{flex:none;padding:10px 13px 15px;display:flex;flex-wrap:wrap;gap:8px;max-height:240px;overflow-y:auto}
-  .quick.grid2{display:grid;grid-template-columns:1fr 1fr}
+  .quick.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:start;max-height:308px}
   .chip{border:1.5px solid var(--teal);background:var(--surface);color:var(--teal-dark);border-radius:999px;
-    padding:9px 15px;font-weight:800;font-size:.87rem;min-height:42px;text-align:center}
-  .chip small{display:block;font-weight:600;font-size:.72rem;opacity:.8}
+    padding:9px 15px;font-weight:800;font-size:.87rem;min-height:42px;text-align:center;
+    min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;line-height:1.3}
+  .quick.grid2 .chip{width:100%;border-radius:18px;padding:10px}
+  .chip small{display:block;font-weight:600;font-size:.72rem;opacity:.8;line-height:1.35;margin-top:2px;overflow-wrap:break-word}
   .chip:hover:not(:disabled){background:var(--teal);color:#fff}
   .chip:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+  .chip.waiting:disabled{opacity:.85;cursor:default;text-decoration:none;background:var(--teal-soft);color:var(--teal-dark)}
   .chip.primary{background:var(--teal);color:#fff}
   .chip.primary:hover{background:var(--teal-dark);color:#fff}
   .chip.danger{border-color:var(--red);color:var(--red)}
@@ -283,17 +286,18 @@
   .login-card p{color:var(--muted);line-height:1.6;font-size:.93rem;margin:0 0 16px}
   .cred-box{background:var(--amber-soft);border-radius:14px;padding:14px 16px;font-size:.92rem;line-height:1.7;margin-bottom:16px;word-break:break-word}
   .cred-box b{color:var(--amber)}
-  .field{margin-bottom:12px}
+  .field{margin-bottom:12px;min-width:0}
   .field label{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px}
   .field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--surface2);color:var(--ink);min-height:46px}
+  .field select{font-size:.92rem;padding:11px 12px;min-width:0}
   .login-error{display:none;background:var(--red-soft);color:var(--red);border-radius:12px;padding:11px 14px;font-size:.88rem;font-weight:700;margin-bottom:12px}
   .login-error.on{display:block}
   .staff-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
   @media(max-width:760px){.staff-tools{grid-template-columns:1fr}}
-  .tool-box{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .tool-box{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
   .tool-box h4{margin:0 0 4px;font-family:"Sora",sans-serif;font-size:.95rem}
   .tool-box p{margin:0 0 12px;color:var(--muted);font-size:.85rem;line-height:1.55}
-  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .tool-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
   .tool-grid .field{margin-bottom:0}
   .tool-grid .wide{grid-column:1/-1}
   .tool-msg{font-size:.85rem;font-weight:700;line-height:1.5;margin-top:10px;color:var(--teal-dark)}
@@ -312,8 +316,10 @@
     .test-row p{min-width:0}
     .phone{padding:8px;border-radius:32px}
     .screen{border-radius:25px}
-    .quick.grid2{grid-template-columns:1fr 1fr}
+    .quick.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     .chip{padding:9px 10px;font-size:.84rem}
+    .tool-box{padding:14px}
+    .field select{font-size:.9rem}
   }
   footer{margin-top:44px;color:var(--muted);font-size:.85rem;line-height:1.65;text-align:center;max-width:76ch;margin-left:auto;margin-right:auto}
   @media (prefers-reduced-motion: reduce){
@@ -326,7 +332,7 @@
 
   <span class="badge"><span class="dot"></span> Custom demo &middot; Prepared for Dr. Sarah Mitchell</span>
   <h1>Your patients book by text. <span class="hl">Your receptionist stays in control.</span></h1>
-  <p class="lede">Dr. Mitchell, this is a working BrightSmile Dental Clinic demo built around your seven requests: <b>two dentists and your dental hygienist, each on a separate schedule, service-based appointment lengths, reserved online slots with double-booking protection, booking / cancellation / rescheduling by SMS, text confirmations and reminders, emergency escalation, and a dashboard your receptionist can use without technical training.</b> It is fully interactive for self-testing, not a presentation: try it as a patient on the left, watch the receptionist&rsquo;s screen update on the right, then run the three stress tests below the schedule board.</p>
+  <p class="lede">Dr. Mitchell, this is a working BrightSmile Dental Clinic demo built around your seven requests: <b>two dentists and your dental hygienist, each on a separate schedule, service-based appointment lengths, reserved online slots with double-booking protection, booking / cancellation / rescheduling by SMS, text confirmations and reminders, emergency escalation, and a dashboard your receptionist can use without technical training.</b> It is fully interactive for self-testing, not a presentation: start with the patient phone demo, then check the receptionist&rsquo;s dashboard beside it &mdash; or just below it on a phone &mdash; and run the three stress tests below the schedule board.</p>
 
   <div class="chip-row">
     <div class="info-chip"><span>BrightSmile Dental Clinic<small>Austin, Texas &middot; Fictional demo schedule</small></span></div>
@@ -428,7 +434,7 @@
             <p>Manual bookings go straight in as confirmed in Dentrix. Online requests, by contrast, stay pending until you confirm them above.</p>
             <div class="tool-grid">
               <div class="field wide"><label for="manual-name">Patient name (fictional)</label><input id="manual-name" type="text" value="Grace Lee (demo)" maxlength="40"></div>
-              <div class="field"><label for="manual-service">Service</label><select id="manual-service"></select></div>
+              <div class="field"><label for="manual-service">Service</label><select id="manual-service"></select><p class="form-note" id="manual-service-hint" style="margin-top:6px"></p></div>
               <div class="field"><label for="manual-provider">Clinician</label><select id="manual-provider"></select></div>
               <div class="field"><label for="manual-day">Day</label><select id="manual-day"></select></div>
               <div class="field"><label for="manual-time">Start time</label><select id="manual-time"></select></div>
@@ -727,12 +733,15 @@
   /* ================= State ================= */
   var state, scenario="book", flow={}, timers=[], holdTimer=null, refSeq=1048;
   function freshState(){
-    return { bookings:[], blocks:[], feed:[], remindersHandled:6, escalations:0, hold:null, selectedDay:DAYS[0].closed?DAYS[1].key:DAYS[0].key, manageRef:null, emergencyAcked:true };
+    return { bookings:[], blocks:[], feed:[], remindersHandled:6, escalations:0, hold:null, selectedDay:DAYS[0].closed?DAYS[1].key:DAYS[0].key, manageRef:null, sessionRefs:[], emergencyAcked:true };
   }
   function addBooking(b){
     b.ref = b.ref || ("BS-"+(++refSeq));
     state.bookings.push(b);
     return b;
+  }
+  function markSession(ref){
+    if(ref && state.sessionRefs.indexOf(ref)===-1) state.sessionRefs.push(ref);
   }
   function seed(){
     state = freshState(); refSeq = 1048;
@@ -849,12 +858,13 @@
     quick.innerHTML=""; quick.className="quick"+(grid?" grid2":"");
     items.forEach(function(it){
       var b=document.createElement("button");
-      b.type="button"; b.className="chip"+(it.primary?" primary":"")+(it.danger?" danger":"");
+      b.type="button"; b.className="chip"+(it.primary?" primary":"")+(it.danger?" danger":"")+(it.cls?" "+it.cls:"");
       b.innerHTML=esc(it.label)+(it.sub?"<small>"+esc(it.sub)+"</small>":"");
-      if(it.disabled){ b.disabled=true; b.title="This slot is already taken"; }
+      if(it.disabled){ b.disabled=true; b.title=it.cls==="waiting"?"Waiting for the receptionist to confirm in Dentrix":"This slot is already taken"; }
       b.addEventListener("click",function(){ it.onClick(); });
       quick.appendChild(b);
     });
+    scrollChat();
   }
   function clearQuick(){ quick.innerHTML=""; quick.className="quick"; }
 
@@ -979,7 +989,8 @@
       apptEl.appendChild(li);
     });
   }
-  function renderAll(){ renderStats(); renderAttention(); renderAppointments(); renderBoard(); renderFeed(); if(document.getElementById('block-list')) renderBlocks(); }
+  function renderAll(){ renderStats(); renderAttention(); renderAppointments(); renderBoard(); renderFeed(); if(document.getElementById('block-list')) renderBlocks();
+    if(document.getElementById("manual-service").options.length){ refreshManualTimes(); refreshBlockTimes(); } }
 
   /* ================= Schedule board ================= */
   function renderDatePills(){
@@ -1011,16 +1022,28 @@
         var entries=[];
         d.reserved.forEach(function(start){
           if(start<hrs[0]||start>=hrs[1]) return;
-          var occupant=null;
+          var occupant=null, overlapBooking=null;
           activeBookings().forEach(function(b){
-            if(b.dentistId===d.id&&b.dayKey===day.key&&b.start===start) occupant=b;
+            if(b.dentistId!==d.id||b.dayKey!==day.key) return;
+            if(b.start===start) occupant=b;
+            else if(overlaps(start,30,b.start,serviceById(b.serviceId).dur)) overlapBooking=b;
           });
+          var blockedOverlap=state.blocks.some(function(bl){
+            return bl.providerId===d.id&&bl.dayKey===day.key&&overlaps(start,30,bl.start,bl.dur);
+          });
+          var lunchOverlap=hrs[1]>13&&overlaps(start,30,12,60);
           var held=state.hold&&state.hold.dentistId===d.id&&state.hold.dayKey===day.key&&state.hold.start===start;
           if(occupant){
             var svc=serviceById(occupant.serviceId);
-            entries.push({start:start,cls:"booked-online",time:fmtRange(start,svc.dur),
+            entries.push({start:start,cls:occupant.source==="Online"?"booked-online":"booked-phone",time:fmtRange(start,svc.dur),
               title:occupant.patient+" — "+svc.label,
-              sub:(occupant.status==="Pending"?"Booked online · awaiting Dentrix confirmation":"Booked online · confirmed")+" · "+occupant.ref,tag:occupant.status==="Pending"?"Pending":"Booked"});
+              sub:(occupant.status==="Pending"?"Booked online · awaiting Dentrix confirmation":
+                occupant.source==="Phone"?"Booked by phone in Dentrix · never offered online":
+                occupant.source==="Manual"?"Booked manually by receptionist · confirmed in Dentrix":
+                "Booked online · confirmed")+" · "+occupant.ref,
+              tag:occupant.status==="Pending"?"Pending":occupant.source==="Online"?"Booked":occupant.source});
+          } else if(blockedOverlap||lunchOverlap||overlapBooking){
+            /* Not offered online: the block / lunch / booking entry below explains why. */
           } else if(held){
             entries.push({start:start,cls:"held",time:fmtTime(start),title:"Held for a patient booking now",sub:"Locked for 5 minutes so nobody else can take it",tag:"Held"});
           } else {
@@ -1029,10 +1052,15 @@
           }
         });
         activeBookings().forEach(function(b){
-          if(b.dentistId!==d.id||b.dayKey!==day.key||b.source!=="Phone") return;
+          if(b.dentistId!==d.id||b.dayKey!==day.key) return;
+          if(d.reserved.indexOf(b.start)!==-1) return;
           var svc=serviceById(b.serviceId);
-          entries.push({start:b.start,cls:"booked-phone",time:fmtRange(b.start,svc.dur),
-            title:b.patient+" — "+svc.label,sub:"Booked by phone in Dentrix · never offered online",tag:"Phone"});
+          entries.push({start:b.start,cls:b.source==="Online"?"booked-online":"booked-phone",time:fmtRange(b.start,svc.dur),
+            title:b.patient+" — "+svc.label,
+            sub:(b.source==="Phone"?"Booked by phone in Dentrix · never offered online":
+              b.source==="Manual"?"Booked manually by receptionist · confirmed in Dentrix":
+              b.status==="Pending"?"Booked online · awaiting Dentrix confirmation":"Booked online · confirmed")+" · "+b.ref,
+            tag:b.status==="Pending"?"Pending":b.source==="Online"?"Booked":b.source});
         });
         if(hrs[1]>13) entries.push({start:12,cls:"blocked",time:"12:00–1:00 PM",title:"Lunch break — blocked",sub:"Shift runs past 1 PM · never released online",tag:"Blocked"});
         state.blocks.forEach(function(bl){
@@ -1045,7 +1073,7 @@
           if(e.clickable) el.type="button";
           el.className="slot "+e.cls;
           el.innerHTML='<span class="t">'+esc(e.time)+'</span><span class="d">'+esc(e.title)+"<small>"+esc(e.sub)+'</small></span><span class="tag '+
-            (e.tag==="Pending"?"pending":e.tag==="Phone"?"phone":e.tag==="Blocked"?"pending":"")+'">'+esc(e.tag)+"</span>";
+            (e.tag==="Pending"?"pending":e.tag==="Phone"||e.tag==="Manual"?"phone":e.tag==="Blocked"?"pending":"")+'">'+esc(e.tag)+"</span>";
           if(e.clickable) el.addEventListener("click",function(){ startBookingAtSlot(e.dentistId,day,e.start); });
           slots.appendChild(el);
         });
@@ -1077,7 +1105,7 @@
   /* ================= Confirmation (receptionist action) ================= */
   function confirmInDentrix(ref){
     var b=bookingByRef(ref); if(!b||b.status!=="Pending") return;
-    b.status="Confirmed"; state.remindersHandled+=2;
+    b.status="Confirmed"; state.remindersHandled+=2; markSession(ref);
     var svc=serviceById(b.serviceId), day=dayByKey(b.dayKey);
     log("check","good","<b>"+esc(b.patient)+" confirmed in Dentrix</b> ("+ref+") — confirmation text sent, reminders scheduled for 24h and 2h before.");
     renderAll();
@@ -1266,7 +1294,7 @@
   function finishBooking(){
     var b=addBooking({patient:flow.patient,serviceId:flow.serviceId,dentistId:flow.dentistId,
       dayKey:flow.dayKey,start:flow.start,source:"Online",status:"Pending",urgent:!!flow.urgent});
-    flow.activeRef=b.ref; state.manageRef=b.ref; state.selectedDay=b.dayKey;
+    flow.activeRef=b.ref; state.manageRef=b.ref; markSession(b.ref); state.selectedDay=b.dayKey;
     clearHold(true); state.remindersHandled++;
     var svc=serviceById(b.serviceId), day=dayByKey(b.dayKey);
     log("lock","good","<b>Slot locked — "+esc(b.patient)+"</b> ("+b.ref+"), "+esc(svc.label)+", "+day.short+" "+fmtTime(b.start)+". It has disappeared for every other patient.");
@@ -1274,7 +1302,7 @@
     clinicSays("Request received, <b>"+esc(b.patient.split(" ")[0])+"</b> — your slot is reserved and cannot be taken by anyone else.\n\nReference: <b>"+b.ref+"</b>\n"+summaryText(b)+
       "\n\nOur receptionist will confirm it in our system during clinic hours and you'll get a confirmation text right after. If you need to change anything, just reply here.",function(){
       sysNote("Now look at the dashboard: this request is in “Needs attention.” Tap <b>Confirm in Dentrix</b> there — as your receptionist would — and watch the confirmation text arrive here.");
-      setQuick([{label:"Waiting for clinic confirmation…",disabled:true,onClick:function(){}}]);
+      setQuick([{label:"Waiting for receptionist confirmation…",cls:"waiting",disabled:true,onClick:function(){}}]);
     });
   }
   function showManageOptions(b){
@@ -1286,8 +1314,25 @@
   }
 
   /* ================= Manage: cancel / reschedule ================= */
-  function startManage(){
+  function findManageBooking(){
+    function upcoming(x){ return x && (x.status==="Confirmed"||x.status==="Pending"); }
     var b=bookingByRef(state.manageRef);
+    if(upcoming(b)) return b;
+    b=bookingByRef(flow.activeRef);
+    if(upcoming(b)){ state.manageRef=b.ref; return b; }
+    var i,cand;
+    for(i=state.sessionRefs.length-1;i>=0;i--){
+      cand=bookingByRef(state.sessionRefs[i]);
+      if(cand && cand.status==="Confirmed"){ state.manageRef=cand.ref; return cand; }
+    }
+    for(i=state.sessionRefs.length-1;i>=0;i--){
+      cand=bookingByRef(state.sessionRefs[i]);
+      if(cand && cand.status==="Pending"){ state.manageRef=cand.ref; return cand; }
+    }
+    return null;
+  }
+  function startManage(){
+    var b=findManageBooking();
     dayTag("Managing an existing appointment by text");
     if(!b || b.status==="Cancelled" || b.status==="No-show"){
       clinicSays("You don't have an upcoming appointment on this demo number. Would you like to book one?",function(){
@@ -1354,7 +1399,7 @@
     renderAll();
     clinicSays("Done — your new slot is reserved and your old one has been released.\n\n"+summaryText(b)+"\nReference: <b>"+b.ref+"</b>\n\nOur receptionist will update our system and you'll get a confirmation text. New reminders are already scheduled.",function(){
       sysNote("Check the schedule board: the old slot is green and available again, the new one is locked. Tap <b>Confirm in Dentrix</b> on the dashboard to complete the change.");
-      setQuick([{label:"Waiting for clinic confirmation…",disabled:true,onClick:function(){}}]);
+      setQuick([{label:"Waiting for receptionist confirmation…",cls:"waiting",disabled:true,onClick:function(){}}]);
     });
   }
   function beginCancel(b){
@@ -1611,8 +1656,32 @@
   });
   document.getElementById("restart").addEventListener("click",function(){ switchScenario(scenario); });
   document.getElementById("reset-demo").addEventListener("click",function(){
-    clearTimers(); clearHold(true); seed(); renderAll(); initStaffTools();
+    clearTimers(); clearHold(true); seed(); renderAll();
+    document.getElementById("manual-msg").textContent="";
+    document.getElementById("block-msg").textContent="";
     var r=document.getElementById("test-result"); r.className="test-result"; r.innerHTML="";
+    document.getElementById("login-error").classList.remove("on");
+    document.getElementById("login-user").value="receptionist@brightsmile.example";
+    document.getElementById("login-pass").value="Demo123!";
+    document.getElementById("manual-name").value="Grace Lee (demo)";
+    document.getElementById("manual-service").value="checkup";
+    refreshManualProviders();
+    document.getElementById("manual-provider").value="mitchell";
+    document.getElementById("manual-day").selectedIndex=0;
+    refreshManualTimes();
+    document.getElementById("manual-time").selectedIndex=0;
+    document.getElementById("block-provider").value="mitchell";
+    document.getElementById("block-day").selectedIndex=0;
+    document.getElementById("block-duration").value="60";
+    document.getElementById("block-reason").selectedIndex=0;
+    refreshBlockTimes();
+    document.getElementById("block-time").selectedIndex=0;
+    document.getElementById("roi-value").value="275";
+    document.getElementById("roi-extra").value="5";
+    document.getElementById("roi-noshow").value="3";
+    document.getElementById("roi-hours").value="12";
+    updateRoi();
+    flow={}; stagesBox.innerHTML="";
     switchScenario("book");
   });
   document.querySelectorAll("[data-goto]").forEach(function(btn){
@@ -1704,7 +1773,7 @@
             return;
           }
           var winner=addBooking({patient:"Ava Brooks",serviceId:"whitening",dentistId:slot.dentistId,dayKey:day.key,start:slot.start,source:"Online",status:"Pending"});
-          flow.activeRef=winner.ref; state.manageRef=winner.ref; state.remindersHandled++;
+          flow.activeRef=winner.ref; state.manageRef=winner.ref; markSession(winner.ref); state.remindersHandled++;
           log("lock","good","<b>Simultaneous race resolved</b> — Ava Brooks locked "+day.short+" "+fmtTime(slot.start)+" ("+winner.ref+"); Ben Ortiz was refused the same slot and offered alternatives. Exactly one booking exists.");
           renderAll();
           clinicSays("<b>Ava</b> — request received, your slot is reserved ("+winner.ref+"). Our receptionist will confirm it in Dentrix and text you.\n\n<b>Ben</b> — I'm sorry, that exact time was just reserved by another patient a split-second before yours, so I can't offer it. I won't double-book you. Here are the nearest real whitening times instead:",function(){
@@ -1769,7 +1838,8 @@
       if(!alts.length){ clinicSays("No slot available for this test — reset the demo and try again."); return; }
       b=addBooking({patient:"Liam Chen",serviceId:"whitening",dentistId:alts[0].dentistId,dayKey:alts[0].day.key,start:alts[0].start,source:"Online",status:"Confirmed"});
     }
-    state.manageRef=b.ref; flow.activeRef=b.ref; state.selectedDay=b.dayKey; renderAll();
+    if(b.status!=="Confirmed" && b.status!=="Pending") b.status="Confirmed";
+    state.manageRef=b.ref; flow.activeRef=b.ref; markSession(b.ref); state.selectedDay=b.dayKey; renderAll();
     var day=dayByKey(b.dayKey);
     sysNote("Demo clock: it is about <b>90 minutes before</b> Liam Chen's (512-555-0133) appointment — <b>Teeth Whitening (60 min, $350)</b>, "+day.full+" at "+fmtTime(b.start)+" with "+esc(dentistById(b.dentistId).short)+". He has just texted:");
     later(function(){
@@ -1841,6 +1911,8 @@
     if(!hrs||start<hrs[0]||start+dur/60>hrs[1]) return false;
     if(hrs[1]>13&&overlaps(start,dur,12,60)) return false;
     if(state.blocks.some(function(bl){return bl.providerId===provider.id&&bl.dayKey===day.key&&overlaps(start,dur,bl.start,bl.dur);})) return false;
+    if(state.hold&&state.hold.dentistId===provider.id&&state.hold.dayKey===day.key&&
+       overlaps(start,dur,state.hold.start,flow.serviceId?serviceById(flow.serviceId).dur:30)) return false;
     return !activeBookings().some(function(b){
       return b.dentistId===provider.id&&b.dayKey===day.key&&overlaps(start,dur,b.start,serviceById(b.serviceId).dur);
     });
@@ -1863,6 +1935,7 @@
   }
   function refreshManualProviders(){
     var svc=serviceById(document.getElementById("manual-service").value||"checkup");
+    document.getElementById("manual-service-hint").textContent=svc.dur+" minutes · "+svc.price+(svc.provider==="hygienist"?" · assigned to Emily Wilson (Hygienist)":"");
     fillSelect(document.getElementById("manual-provider"),
       eligibleProviders(svc.id).map(function(d){return {value:d.id,label:d.name};}));
     refreshManualTimes();
@@ -1893,8 +1966,8 @@
   }
   function initStaffTools(){
     fillSelect(document.getElementById("manual-service"),
-      SERVICES.map(function(s){return {value:s.id,label:s.label+" · "+s.dur+" min · "+s.price};}));
-    var dayOpts=DAYS.filter(function(d){return !d.closed;}).map(function(d){return {value:d.key,label:d.label+" · "+d.full};});
+      SERVICES.map(function(s){return {value:s.id,label:s.label};}));
+    var dayOpts=DAYS.filter(function(d){return !d.closed;}).map(function(d){return {value:d.key,label:d.label+" · "+d.short};});
     fillSelect(document.getElementById("manual-day"),dayOpts);
     fillSelect(document.getElementById("block-day"),dayOpts);
     fillSelect(document.getElementById("block-provider"),
@@ -1919,7 +1992,7 @@
         refreshManualTimes(); return;
       }
       var b=addBooking({patient:name,serviceId:svc.id,dentistId:providerId,dayKey:dayKey,start:start,source:"Manual",status:"Confirmed"});
-      state.selectedDay=dayKey; state.remindersHandled++;
+      state.selectedDay=dayKey; state.remindersHandled++; markSession(b.ref); state.manageRef=b.ref;
       log("cal","good","<b>Manual booking by receptionist</b> — "+esc(name)+", "+esc(svc.label)+" with "+esc(dentistById(providerId).short)+", "+dayByKey(dayKey).short+" "+fmtTime(start)+" ("+b.ref+"). Confirmed in Dentrix; simulated SMS confirmation queued.");
       msg.textContent="Booked: "+name+" — "+svc.label+" with "+dentistById(providerId).short+", "+dayByKey(dayKey).full+" at "+fmtTime(start)+" ("+b.ref+").";
       renderAll(); refreshManualTimes(); refreshBlockTimes();
