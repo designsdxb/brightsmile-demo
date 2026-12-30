@@ -500,7 +500,7 @@
     <h2>Self-test lab: three ways to try to break it</h2>
     <p class="sec-sub">These are live tests, not a recorded summary. Each one runs in the phone and dashboard above — run them in any order, then check the schedule board to see the slot change state.</p>
     <div class="proof">
-      <div class="proof-item"><span class="num">A</span><div><h3>Two patients, same slot, same moment</h3><p>Patient A and Patient B both tap &ldquo;Reserve&rdquo; on the identical appointment at the same instant. Exactly one must win; the other must be refused politely and offered real alternatives.</p><button class="btn ghost small try" type="button" data-goto="race">Run the simultaneous-booking test</button></div></div>
+      <div class="proof-item"><span class="num">A</span><div><h3>Two patients, same slot, same moment</h3><p>Patient A and Patient B both tap &ldquo;Reserve&rdquo; on the identical appointment at the same instant. Exactly one must win; the other must be refused politely and offered real alternatives.</p><p style="margin-top:8px"><b>Please note:</b> this demo simulates the race on one page. The live system will use server-side slot locking, and acceptance testing will include two separate devices booking the same slot at the same time.</p><button class="btn ghost small try" type="button" data-goto="race">Run the simultaneous-booking test</button></div></div>
       <div class="proof-item"><span class="num">B</span><div><h3>Request outside working hours</h3><p>A patient asks for Sunday evening, 6 AM, or a dentist on her day off. The system must never invent a slot — it explains the hours and offers the next real reserved times.</p><button class="btn ghost small try" type="button" data-goto="outside">Run the outside-hours test</button></div></div>
       <div class="proof-item"><span class="num">C</span><div><h3>Cancellation shortly before the visit</h3><p>A patient cancels about 90 minutes before the appointment. The slot must free up instantly, reminders must stop, and the waitlist must be offered the chair.</p><button class="btn ghost small try" type="button" data-goto="latecancel">Run the late-cancellation test</button></div></div>
       <div class="proof-item"><span class="num">D</span><div><h3>Reset and retest</h3><p>Every test changes real demo state. Use &ldquo;Reset whole demo&rdquo; on the dashboard to restore the starting schedule and run them again in a different order.</p><button class="btn ghost small try" type="button" data-goto="dashboard">Go to the dashboard</button></div></div>
@@ -516,8 +516,8 @@
       <div class="proof-item"><span class="num">2</span><div><h3>Durations &amp; prices follow the service</h3><p>Teeth whitening 60 min / $350, fillings 45 / $180, root canal 90 / $850, implant consultation 45 / $150, Invisalign consultation 30 / free, emergency appointment 30 / $150, dental cleaning 45 min / starting $120 with the hygienist, and dental checkup 30 min / starting $95. Choose a root canal in the booking flow and watch the shorter slots disappear — they no longer fit.</p><button class="btn ghost small try" type="button" data-goto="book">Try booking</button></div></div>
       <div class="proof-item"><span class="num">3</span><div><h3>Reserved slots, no double booking</h3><p>Online patients can only take slots you reserved and blocked in Dentrix. A chosen slot is held for 5 minutes while the patient finishes, then locked. Cancelled slots return to the pool automatically.</p><button class="btn ghost small try" type="button" data-goto="double">Run the double-booking test</button></div></div>
       <div class="proof-item"><span class="num">4</span><div><h3>Book, cancel, reschedule by text</h3><p>Patients manage their own appointments without calling. Rescheduling frees the old slot for someone else; cancelling offers it to the waitlist. Your receptionist just confirms the change in Dentrix.</p><button class="btn ghost small try" type="button" data-goto="manage">Try cancel / reschedule</button></div></div>
-      <div class="proof-item"><span class="num">5</span><div><h3>SMS confirmations &amp; reminders</h3><p>Instant &ldquo;request received&rdquo; text, confirmation text after Dentrix entry, then 24-hour and 2-hour reminders with one-tap confirm or reschedule. Texts carry date and time only — no treatment details.</p><button class="btn ghost small try" type="button" data-goto="reminders">See the reminder timeline</button></div></div>
-      <div class="proof-item"><span class="num">6</span><div><h3>Emergencies escalate to humans</h3><p>Severe pain, swelling, fever, or bleeding triggers your approved emergency script, the earliest emergency appointment slot, and an immediate staff alert. Trouble breathing or swallowing is directed to 911 first — the system never diagnoses.</p><button class="btn ghost small try" type="button" data-goto="emergency">Try the midnight emergency</button></div></div>
+      <div class="proof-item"><span class="num">5</span><div><h3>SMS confirmations &amp; reminders</h3><p>Instant &ldquo;request received&rdquo; text, confirmation text after Dentrix entry, then 24-hour and 2-hour reminders with one-tap confirm or reschedule. Minimum-necessary wording only — no treatment details. Example: &ldquo;BrightSmile Dental: Your appointment is tomorrow at 9:30 AM. Reply YES to confirm or contact us to reschedule.&rdquo;</p><button class="btn ghost small try" type="button" data-goto="reminders">See the reminder timeline</button></div></div>
+      <div class="proof-item"><span class="num">6</span><div><h3>Emergencies escalate to humans</h3><p>Severe pain, swelling, fever, or bleeding triggers your approved emergency script and the earliest emergency appointment slot. Outside clinic hours it never promises an immediate callback unless someone is actually available: it tells the patient the team will respond when the clinic opens / next business day, with urgent red-flag advice to seek emergency care. Trouble breathing or swallowing is directed to 911 first — the system never diagnoses.</p><button class="btn ghost small try" type="button" data-goto="emergency">Try the midnight emergency</button></div></div>
       <div class="proof-item"><span class="num">7</span><div><h3>A dashboard with no training needed</h3><p>&ldquo;Needs attention,&rdquo; today&rsquo;s appointments, and one-tap buttons: Confirm in Dentrix, Arrived, No-show. She can also book phone/walk-in patients manually, block unavailable time, and mark patients arrived, completed, or no-show — on a phone screen, behind the simulated login.</p><button class="btn ghost small try" type="button" data-goto="dashboard">Look at the dashboard</button></div></div>
       <div class="proof-item"><span class="num">+</span><div><h3>After-hours capture</h3><p>Your part-time receptionist goes home; the system does not. Every evening and weekend inquiry is answered, booked into a reserved slot, and waiting in the morning queue instead of lost to the next clinic on Google.</p><button class="btn ghost small try" type="button" data-goto="book">Book after hours</button></div></div>
     </div>
@@ -552,16 +552,16 @@
   <!-- ===== ROI ===== -->
   <section>
     <h2>Your question 1: How would we prove the $500/month is worth it?</h2>
-    <p class="sec-sub">Not with adjectives — with a monthly scorecard you can audit, agreed before launch. We measure <b>completed</b> appointments and money collected, not clicks or &ldquo;engagement.&rdquo; If the numbers do not clear the bar we set together, you can cancel month-to-month. Here is the method:</p>
+    <p class="sec-sub">Not with adjectives — with a monthly scorecard you can audit, agreed before launch. We measure <b>completed</b> appointments and <b>profit</b> — after treatment costs, messaging charges, and other operating expenses — not collected revenue, clicks, or &ldquo;engagement.&rdquo; If the numbers do not clear the bar we set together, you can cancel month-to-month. Here is the method:</p>
 
     <div class="card">
       <div class="score-rows">
-        <div class="score-row"><b>Baseline first (2&ndash;4 weeks)</b><span>Before launch we record your current missed calls/messages, after-hours inquiries, no-show rate (you mentioned roughly 18%), and unfilled chair time. Without a baseline, nobody can honestly claim improvement.</span><span>Source: your phone log + Dentrix reports, in aggregate — no patient details needed.</span></div>
+        <div class="score-row"><b>Baseline first (2&ndash;4 weeks)</b><span>Before launch we record your current missed calls/messages, after-hours inquiries, no-show rate (the 18% figure used in this demo is a <b>fictional example only, not your clinic&rsquo;s actual data</b> — your real baseline would be measured before launch), and unfilled chair time. Without a baseline, nobody can honestly claim improvement.</span><span>Source: your phone log + Dentrix reports, in aggregate — no patient details needed.</span></div>
         <div class="score-row"><b>Every booking is tagged</b><span>Each system booking carries a source tag and reference (e.g. BS-1049, &ldquo;after-hours text&rdquo;). Only appointments that were actually completed count toward return.</span><span>Source: dashboard report, exportable to CSV for your records.</span></div>
         <div class="score-row"><b>No-show reduction, counted carefully</b><span>We compare your no-show rate against baseline. A prevented no-show only counts as value if the patient attended or the slot was refilled — never double-counted with new bookings.</span><span>Source: reminder confirmations + attendance marked on the dashboard.</span></div>
         <div class="score-row"><b>Recovered cancellations</b><span>When a patient cancels by text, the slot is offered to the waitlist immediately. Refills are reported separately so you can see chairs saved, not just chairs filled.</span><span>Source: cancellation and waitlist log.</span></div>
         <div class="score-row"><b>Staff time returned</b><span>Routine confirmations, reminders, and reschedules handled by the system are counted, so you can see hours your part-time receptionist gets back for patients in the clinic.</span><span>Source: message and task counts on the monthly report.</span></div>
-        <div class="score-row"><b>90-day review, agreed in writing</b><span>Before launch we agree the success bar together — for example, &ldquo;attributable completed appointments worth at least 3&times; the monthly fee.&rdquo; At day 90 we review the scorecard with you. Miss the bar and you may cancel with no penalty.</span><span>Source: the written agreement, not a verbal promise.</span></div>
+        <div class="score-row"><b>90-day review, agreed in writing</b><span>Before launch we agree the success bar together — for example, &ldquo;attributable completed appointments producing profit of at least 3&times; the monthly fee, after treatment, messaging, and operating costs.&rdquo; At day 90 we review the scorecard with you. Miss the bar and you may cancel with no penalty.</span><span>Source: the written agreement, not a verbal promise.</span></div>
       </div>
     </div>
 
@@ -570,8 +570,8 @@
         <h3>Break-even calculator — your numbers, not ours</h3>
         <p>Drag the sliders to figures you believe. This is arithmetic for discussion, not a guarantee of results.</p>
         <div class="slider-row">
-          <label for="roi-value">Average collected revenue per completed appointment <output id="roi-value-out">$275</output></label>
-          <input type="range" id="roi-value" min="100" max="600" step="25" value="275">
+          <label for="roi-value">Average profit per completed appointment, after treatment costs <output id="roi-value-out">$140</output></label>
+          <input type="range" id="roi-value" min="25" max="400" step="5" value="140">
         </div>
         <div class="slider-row">
           <label for="roi-extra">Extra completed bookings / month (after-hours + missed inquiries) <output id="roi-extra-out">5</output></label>
@@ -585,15 +585,20 @@
           <label for="roi-hours">Receptionist hours saved / month (at $22/hour) <output id="roi-hours-out">12 hrs</output></label>
           <input type="range" id="roi-hours" min="0" max="40" step="1" value="12">
         </div>
+        <div class="slider-row">
+          <label for="roi-costs">Monthly messaging &amp; other operating costs (subtracted) <output id="roi-costs-out">$75</output></label>
+          <input type="range" id="roi-costs" min="0" max="300" step="5" value="75">
+        </div>
+        <p style="font-size:.85rem">Profit, not revenue: the per-appointment figure above is what remains after treatment costs, and messaging / operating costs are subtracted below before comparing with the $500 monthly fee. The 18% no-show rate mentioned in this demo is a fictional example, not BrightSmile&rsquo;s actual data.</p>
       </div>
       <div class="card">
         <h3>What those numbers would mean</h3>
         <div class="calc-result">
-          <div class="big" id="roi-big">$2,464 estimated monthly value</div>
-          <p id="roi-detail">Against the $500 monthly fee, that is a net of $1,964 — about 4.9&times; the fee.</p>
-          <p id="roi-breakeven">Break-even: fewer than 2 extra completed appointments per month at $275 each cover the entire $500 fee.</p>
+          <div class="big" id="roi-big">Estimated monthly profit</div>
+          <p id="roi-detail"></p>
+          <p id="roi-breakeven"></p>
         </div>
-        <p style="margin-top:14px">The honest version: if your average appointment collects $275, the system only has to save or create <b>two completed appointments a month</b> to pay for itself. Everything above that is upside — and the scorecard above is how we would prove, month by month, whether it actually happened. SMS usage fees (roughly 1&ndash;2 cents per message segment, billed at cost) are not included in the $500 and would be estimated from your patient volume before launch.</p>
+        <p style="margin-top:14px">The honest version: this calculator counts <b>profit per completed appointment after treatment costs</b> — never collected revenue — and subtracts both the $500 monthly fee and your estimated messaging / operating costs (SMS usage is roughly 1&ndash;2 cents per message segment, billed at cost, and is not included in the $500). The scorecard above is how we would prove, month by month, whether that profit actually happened.</p>
       </div>
     </div>
   </section>
@@ -733,7 +738,7 @@
   /* ================= State ================= */
   var state, scenario="book", flow={}, timers=[], holdTimer=null, refSeq=1048;
   function freshState(){
-    return { bookings:[], blocks:[], feed:[], remindersHandled:6, escalations:0, hold:null, selectedDay:DAYS[0].closed?DAYS[1].key:DAYS[0].key, manageRef:null, sessionRefs:[], emergencyAcked:true };
+    return { bookings:[], blocks:[], dentrixTasks:[], feed:[], remindersHandled:6, escalations:0, hold:null, selectedDay:DAYS[0].closed?DAYS[1].key:DAYS[0].key, manageRef:null, sessionRefs:[], emergencyAcked:true };
   }
   function addBooking(b){
     b.ref = b.ref || ("BS-"+(++refSeq));
@@ -910,6 +915,9 @@
   function renderAttention(){
     attentionEl.innerHTML="";
     var items=[];
+    state.dentrixTasks.filter(function(t){return !t.acknowledged;}).forEach(function(t){
+      items.push({cls:"pending",title:t.title,body:t.body,action:"Acknowledge",ref:"__dentrix:"+t.id});
+    });
     activeBookings().filter(function(b){return b.status==="Pending";}).forEach(function(b){
       var svc=serviceById(b.serviceId), day=dayByKey(b.dayKey);
       items.push({cls:b.urgent?"urgent":"pending",
@@ -919,11 +927,11 @@
     });
     if(!state.emergencyAcked){
       items.push({cls:"urgent",title:"Emergency escalation — staff action needed",
-        body:"A patient reported urgent symptoms by text. The system sent your approved emergency wording and alerted staff. Please call the patient now.",
-        action:"Mark as called", ref:"__emergency"});
+        body:"A patient reported urgent symptoms by text outside clinic hours. No immediate callback was promised. The patient was told the team will respond when the clinic opens / next business day, and to seek emergency care (911 / emergency room / urgent care) for red flags such as trouble breathing or swallowing, spreading swelling, fever, or bleeding that will not stop. Please contact the patient when the clinic opens — sooner only if someone is actually available.",
+        action:"Acknowledge", ref:"__emergency"});
     }
     if(!items.length){
-      attentionEl.innerHTML='<div class="empty-note">All clear. New online requests and emergencies will appear here with one clear action each. Everything else is handled automatically.</div>';
+      attentionEl.innerHTML='<div class="empty-note">All clear. New online requests, cancellations and reschedules needing a Dentrix update, and emergencies will appear here — each stays until the receptionist acknowledges it. Everything else is handled automatically.</div>';
       return;
     }
     items.forEach(function(it){
@@ -934,6 +942,7 @@
       btn.type="button"; btn.className="btn small"; btn.textContent=it.action;
       btn.addEventListener("click",function(){
         if(it.ref==="__emergency") acknowledgeEmergency();
+        else if(it.ref.indexOf("__dentrix:")===0) acknowledgeDentrixTask(it.ref.slice(10));
         else confirmInDentrix(it.ref);
       });
       div.appendChild(btn);
@@ -1110,18 +1119,43 @@
     log("check","good","<b>"+esc(b.patient)+" confirmed in Dentrix</b> ("+ref+") — confirmation text sent, reminders scheduled for 24h and 2h before.");
     renderAll();
     if(flow.activeRef===ref){
-      clinicSays("You're confirmed, <b>"+esc(b.patient.split(" ")[0])+"</b>.\n\n<b>"+esc(svc.label)+"</b> ("+svc.dur+" min)\n"+esc(dentistById(b.dentistId).name)+"\n"+day.full+" at "+fmtTime(b.start)+"\nBrightSmile Dental, Austin\n\nWe'll text you a reminder 24 hours and 2 hours before. Reply here anytime to reschedule or cancel. Reply STOP to opt out.",function(){
+      clinicSays("BrightSmile Dental: Your appointment is confirmed for "+day.full+" at "+fmtTime(b.start)+". Reply YES to confirm or contact us to reschedule. Reply STOP to opt out.",function(){
         sysNote("That confirmation was sent only after your receptionist entered the appointment in Dentrix — Dentrix stays the single record of truth.","good");
         showManageOptions(b);
       });
     }
   }
+  var dentrixSeq=0;
+  function addDentrixTask(type,b,oldDay,oldStart,oldProvider){
+    var day=dayByKey(b.dayKey), svc=serviceById(b.serviceId);
+    var dup=state.dentrixTasks.some(function(t){
+      return !t.acknowledged && t.ref===b.ref && t.type===type && t.oldDayKey===oldDay.key && t.oldStart===oldStart;
+    });
+    if(dup) return;
+    var title,body;
+    if(type==="cancel"){
+      title="Dentrix update needed — cancellation: "+b.patient+" ("+b.ref+")";
+      body=b.patient+" cancelled by text: "+svc.label+" with "+oldProvider+", "+oldDay.full+" at "+fmtTime(oldStart)+". The original appointment must be removed in Dentrix. This stays in Needs attention until the receptionist acknowledges it.";
+    } else {
+      title="Dentrix update needed — reschedule: "+b.patient+" ("+b.ref+")";
+      body=b.patient+" rescheduled by text: "+svc.label+" moved from "+oldDay.full+" at "+fmtTime(oldStart)+" ("+oldProvider+") to "+day.full+" at "+fmtTime(b.start)+" ("+dentistById(b.dentistId).short+"). The original appointment must be updated in Dentrix — remove the old time and enter the new one. This stays in Needs attention until the receptionist acknowledges it.";
+    }
+    state.dentrixTasks.unshift({id:"DT-"+(++dentrixSeq),type:type,ref:b.ref,oldDayKey:oldDay.key,oldStart:oldStart,title:title,body:body,acknowledged:false});
+  }
+  function acknowledgeDentrixTask(id){
+    var t=null;
+    state.dentrixTasks.forEach(function(x){ if(x.id===id) t=x; });
+    if(!t||t.acknowledged) return;
+    t.acknowledged=true;
+    log("check","good","<b>Dentrix update acknowledged</b> — "+esc(t.title)+". Receptionist confirmed Dentrix now matches.");
+    renderAll();
+  }
   function acknowledgeEmergency(){
     state.emergencyAcked=true;
-    log("check","good","<b>Staff called the emergency patient</b> — escalation closed.");
+    log("check","good","<b>Emergency message acknowledged by staff</b> — a team member is now actually available and will contact the patient.");
     renderAll();
     if(scenario==="emergency"){
-      clinicSays("Update from BrightSmile: our team has received your message and is calling you now. If symptoms worsen — especially swelling spreading, fever, or any trouble breathing or swallowing — please call 911 or go to urgent care right away.");
+      clinicSays("Update from BrightSmile Dental: a member of our team has now picked up your message and will contact you shortly. If symptoms worsen — especially swelling spreading, fever, bleeding that will not stop, or any trouble breathing or swallowing — please call 911 or go to urgent care / the emergency room right away. Do not wait for our call.");
     }
   }
 
@@ -1172,7 +1206,7 @@
         if(s.provider==="hygienist"){
           flow.dentistId="hygienist";
           var wasPreset=flow.presetSlot; flow.presetSlot=false;
-          clinicSays("<b>"+esc(s.label)+"</b> takes about "+s.dur+" minutes ("+s.price+") and is assigned to our hygienist, <b>Emily Wilson</b> — Mon, Wed, Fri 8 AM–4 PM, lunch 12–1 PM, on her own schedule separate from the dentists."+(wasPreset?"\n\nThat slot you tapped was in a dentist's diary, so let me show you Emily's reserved cleaning slots instead.":"")+"\n\nWhich day suits you?",askDay);
+          clinicSays("<b>"+esc(s.label)+"</b> takes about "+s.dur+" minutes ("+s.price+") and is assigned to our hygienist, <b>Emily Wilson</b> — Mon, Wed, Fri 8 AM–4 PM, lunch 12–1 PM, on her own schedule separate from the dentists."+(wasPreset?"\n\nThat slot you tapped was in a dentist's diary, so let me show you Emily's reserved slots instead.":"")+"\n\nWhich day suits you?",askDay);
           return;
         }
         if(flow.presetSlot){
@@ -1299,8 +1333,7 @@
     var svc=serviceById(b.serviceId), day=dayByKey(b.dayKey);
     log("lock","good","<b>Slot locked — "+esc(b.patient)+"</b> ("+b.ref+"), "+esc(svc.label)+", "+day.short+" "+fmtTime(b.start)+". It has disappeared for every other patient.");
     renderAll();
-    clinicSays("Request received, <b>"+esc(b.patient.split(" ")[0])+"</b> — your slot is reserved and cannot be taken by anyone else.\n\nReference: <b>"+b.ref+"</b>\n"+summaryText(b)+
-      "\n\nOur receptionist will confirm it in our system during clinic hours and you'll get a confirmation text right after. If you need to change anything, just reply here.",function(){
+    clinicSays("BrightSmile Dental: Your appointment request for "+day.full+" at "+fmtTime(b.start)+" has been received (reference "+b.ref+"). We will text you once it is confirmed. Reply here to reschedule or cancel. Reply STOP to opt out.",function(){
       sysNote("Now look at the dashboard: this request is in “Needs attention.” Tap <b>Confirm in Dentrix</b> there — as your receptionist would — and watch the confirmation text arrive here.");
       setQuick([{label:"Waiting for receptionist confirmation…",cls:"waiting",disabled:true,onClick:function(){}}]);
     });
@@ -1393,12 +1426,13 @@
   function finishReschedule(b){
     var oldDay=dayByKey(b.dayKey), oldStart=b.start, oldProvider=dentistById(b.dentistId).short;
     b.dayKey=flow.dayKey; b.start=flow.start; b.dentistId=flow.dentistId; b.status="Pending";
+    addDentrixTask("reschedule",b,oldDay,oldStart,oldProvider);
     flow.activeRef=b.ref; state.selectedDay=b.dayKey; clearHold(true); state.remindersHandled++;
     var day=dayByKey(b.dayKey);
     log("cal","good","<b>"+esc(b.patient)+" rescheduled</b> from "+oldDay.short+" "+fmtTime(oldStart)+" ("+oldProvider+") to "+day.short+" "+fmtTime(b.start)+" ("+dentistById(b.dentistId).short+"). Old slot released.");
     renderAll();
-    clinicSays("Done — your new slot is reserved and your old one has been released.\n\n"+summaryText(b)+"\nReference: <b>"+b.ref+"</b>\n\nOur receptionist will update our system and you'll get a confirmation text. New reminders are already scheduled.",function(){
-      sysNote("Check the schedule board: the old slot is green and available again, the new one is locked. Tap <b>Confirm in Dentrix</b> on the dashboard to complete the change.");
+    clinicSays("BrightSmile Dental: Your appointment has been moved to "+day.full+" at "+fmtTime(b.start)+" (reference "+b.ref+"). We will text you once it is confirmed. Reply here to reschedule or cancel. Reply STOP to opt out.",function(){
+      sysNote("Check the dashboard: this reschedule is in <b>Needs attention</b> — the original appointment must be updated in Dentrix, and it stays there until the receptionist taps <b>Acknowledge</b>. The old slot is green on the schedule board again and the new one is locked. Tap <b>Confirm in Dentrix</b> to complete the change.");
       setQuick([{label:"Waiting for receptionist confirmation…",cls:"waiting",disabled:true,onClick:function(){}}]);
     });
   }
@@ -1419,11 +1453,13 @@
   }
   function finishCancel(b){
     var day=dayByKey(b.dayKey), svc=serviceById(b.serviceId);
+    var oldProvider=dentistById(b.dentistId).short;
     b.status="Cancelled"; state.selectedDay=b.dayKey; state.remindersHandled++;
+    addDentrixTask("cancel",b,day,b.start,oldProvider);
     log("warn","warn","<b>"+esc(b.patient)+" cancelled</b> "+esc(svc.label)+" on "+day.short+" "+fmtTime(b.start)+" — slot returned to the pool and offered to the waitlist by text.");
     renderAll();
-    clinicSays("Your appointment is cancelled, <b>"+esc(b.patient.split(" ")[0])+"</b>. You won't get any more reminders for it.\n\nCancelled: "+esc(svc.label)+", "+day.full+" at "+fmtTime(b.start)+"\n\nWhenever you're ready to rebook, just text us here — day or night.",function(){
-      sysNote("The freed slot is green on the schedule board again and has been offered to the next patient on the waitlist — a cancellation recovered without a single phone call.","good");
+    clinicSays("BrightSmile Dental: Your appointment on "+day.full+" at "+fmtTime(b.start)+" has been cancelled. You will not receive reminders for it. Contact us anytime to rebook.",function(){
+      sysNote("Check the dashboard: this cancellation is in <b>Needs attention</b> — the original appointment must be removed in Dentrix, and it stays there until the receptionist taps <b>Acknowledge</b>. The freed slot is green on the schedule board again and has been offered to the next patient on the waitlist.","good");
       setQuick([
         {label:"Book a new appointment",primary:true,onClick:function(){ switchScenario("book"); }},
         {label:"That's all, thanks",onClick:function(){
@@ -1437,7 +1473,7 @@
   /* ================= Emergency ================= */
   function startEmergency(){
     dayTag("12:14 AM · Clinic closed · Patient in pain");
-    sysNote("Midnight. Nobody is at the clinic. The system must help safely, never diagnose, and get a human involved fast.");
+    sysNote("Midnight. Nobody is at the clinic, so no immediate callback can be promised. The system must help safely, never diagnose, give urgent red-flag advice, and tell the patient the team will respond when the clinic opens / next business day.");
     later(function(){
       bubble("I have terrible tooth pain and can't sleep. What should I do?","patient");
       later(function(){ triageEmergency(true); },500);
@@ -1445,7 +1481,7 @@
   }
   function triageEmergency(fromEmergency){
     flow.serviceId="emergency"; flow.urgent=true;
-    clinicSays("I'm sorry you're in pain. I'm BrightSmile's booking assistant — I can't diagnose, but I can get you urgent help and alert our team right now.\n\nFirst, an important safety check. Do any of these apply?",function(){
+    clinicSays("I'm sorry you're in pain. I'm BrightSmile Dental's booking assistant — I can't diagnose. The clinic is closed right now, so I can't promise an immediate callback: our team will respond when the clinic opens / next business day. First, an important safety check — if any of these apply, please seek emergency care straight away rather than waiting for us. Do any of these apply?",function(){
       setQuick([
         {label:"Trouble breathing or swallowing",danger:true,onClick:function(){
           clearQuick(); bubble("Trouble breathing or swallowing","patient"); emergency911();
@@ -1464,16 +1500,16 @@
   }
   function escalateToStaff(reason){
     state.escalations++; state.emergencyAcked=false;
-    log("warn","bad","<b>Emergency escalated to staff</b> — patient reported "+esc(reason)+" by text. Approved emergency wording sent; on-call alert raised.");
+    log("warn","bad","<b>Emergency message recorded for staff</b> — patient reported "+esc(reason)+" by text outside clinic hours. No immediate callback promised; patient told the team will respond when the clinic opens / next business day, with red-flag advice to seek emergency care.");
     renderAll();
   }
   function emergency911(){
     escalateToStaff("trouble breathing or swallowing");
-    clinicSays("<b>Please call 911 now</b> or go to your nearest emergency room. Trouble breathing or swallowing can be dangerous and should not wait for a dental appointment.\n\nI've also alerted the BrightSmile team. Do not wait for our reply before seeking emergency care.",function(){
-      sysNote("The system stops booking here. Safety first, appointment second — and staff have been alerted on the dashboard.","bad");
+    clinicSays("<b>Please call 911 now</b> or go to your nearest emergency room. Trouble breathing or swallowing can be dangerous and should not wait for a dental appointment.\n\nThe clinic is closed and we cannot promise an immediate callback. Your message has been recorded and our team will respond when the clinic opens / next business day — please do not wait for our reply before seeking emergency care.",function(){
+      sysNote("The system stops booking here. Safety first, appointment second. No immediate callback was promised outside clinic hours; the message waits in Needs attention for the team.","bad");
       setQuick([{label:"I've called 911",primary:true,onClick:function(){
         clearQuick(); bubble("I've called 911","patient");
-        clinicSays("Good — please follow their instructions. Our team has your message and will check in with you. We hope you feel better soon.");
+        clinicSays("Good — please follow their instructions. Our team will follow up when the clinic opens / next business day. We hope you feel better soon.");
       }}]);
     });
   }
@@ -1481,8 +1517,8 @@
     escalateToStaff(reason);
     var alts=nextAlternatives("any",30,1,"emergency");
     var offer=alts.length?("The earliest emergency appointment slot I can reserve for you is <b>"+alts[0].day.full+" at "+fmtTime(alts[0].start)+"</b> with "+esc(dentistById(alts[0].dentistId).short)+"."):"Our team will text you the earliest emergency time as soon as the clinic opens.";
-    clinicSays("Thank you for telling me. "+esc(reason.charAt(0).toUpperCase()+reason.slice(1))+" needs prompt attention from the dental team, so I've <b>alerted our staff now</b> — they have your message and number.\n\n"+offer+"\n\nIf swelling spreads, fever rises, or you develop any trouble breathing or swallowing, call 911 or go to urgent care immediately — don't wait for us.",function(){
-      sysNote("Look at the dashboard: an urgent escalation is waiting. Tap <b>Mark as called</b> there to simulate your team responding.");
+    clinicSays("Thank you for telling me. "+esc(reason.charAt(0).toUpperCase()+reason.slice(1))+" needs prompt attention. The clinic is closed right now, so I <b>cannot promise an immediate callback</b> — nobody is available to respond tonight. Your message has been recorded and our team will respond <b>when the clinic opens / next business day</b>.\n\n"+offer+"\n\n<b>Seek emergency care now</b> — call 911 or go to urgent care / the emergency room — if swelling spreads, fever rises, bleeding will not stop, or you develop any trouble breathing or swallowing. Please do not wait for us.",function(){
+      sysNote("Look at the dashboard: the emergency message is waiting in Needs attention for when the clinic opens. No immediate callback was promised. Tap <b>Acknowledge</b> there only to simulate a team member actually becoming available.");
       var items=[];
       if(alts.length) items.push({label:"Reserve that emergency slot",primary:true,onClick:function(){
         clearQuick(); bubble("Reserve that emergency slot","patient");
@@ -1490,9 +1526,9 @@
         placeHold(flow.dentistId,flow.dayKey,flow.start);
         clinicSays("Held for <b><span id=\"hold-count\">5:00</span></b>. Whose name should I reserve it under?",askName);
       }});
-      items.push({label:"Just have staff call me",onClick:function(){
-        clearQuick(); bubble("Just have staff call me","patient");
-        clinicSays("Done — our team has been alerted and will call you. If symptoms worsen in the meantime, please call 911 or go to urgent care.");
+      items.push({label:"Have the team contact me when the clinic opens",onClick:function(){
+        clearQuick(); bubble("Have the team contact me when the clinic opens","patient");
+        clinicSays("Done — your message is recorded and our team will contact you when the clinic opens / next business day. We cannot promise an immediate callback tonight. If symptoms worsen — spreading swelling, fever, bleeding that will not stop, or trouble breathing or swallowing — please call 911 or go to urgent care / the emergency room right away.");
       }});
       setQuick(items);
     });
@@ -1502,7 +1538,7 @@
     renderAll();
     var alts=nextAlternatives("any",30,1,"emergency");
     var offer=alts.length?("I can reserve an emergency appointment on <b>"+alts[0].day.full+" at "+fmtTime(alts[0].start)+"</b> with "+esc(dentistById(alts[0].dentistId).short)+"."):"Our team will text you options in the morning.";
-    clinicSays("I'm sorry about your tooth. A chipped tooth should be checked promptly, even if pain is mild.\n\n"+offer+"\n\nIf pain becomes severe, or you notice swelling, fever, or bleeding that won't stop, text us again right away or seek urgent care.",function(){
+    clinicSays("I'm sorry about your tooth. A chipped tooth should be checked promptly, even if pain is mild.\n\n"+offer+"\n\nThe clinic is closed right now, so we cannot promise an immediate callback; our team will respond when the clinic opens / next business day. If pain becomes severe, or you notice swelling, fever, bleeding that won't stop, or trouble breathing or swallowing, seek emergency care (911 / urgent care / emergency room) right away — do not wait for us.",function(){
       var items=[];
       if(alts.length) items.push({label:"Reserve that slot",primary:true,onClick:function(){
         clearQuick(); bubble("Reserve that slot","patient");
@@ -1523,32 +1559,32 @@
   var STAGES=[
     {label:"24 hours before",run:function(){
       dayTag("24 hours before the appointment");
-      clinicSays("Hi Emma, this is BrightSmile Dental. Reminder: your <b>Dental Cleaning</b> (45 min, starting $120) with Emily Wilson is tomorrow at 9:30 AM.\n\nReply YES to confirm, or tap below to reschedule. Reply STOP to opt out.",function(){
+      clinicSays("BrightSmile Dental: Your appointment is tomorrow at 9:30 AM. Reply YES to confirm or contact us to reschedule. Reply STOP to opt out.",function(){
         setQuick([
           {label:"YES, I'll be there",primary:true,onClick:function(){
             clearQuick(); bubble("YES","patient");
-            clinicSays("Thank you, Emma — you're confirmed. See you tomorrow at 9:30 AM.");
-            sysNote("One tap, chair protected. With an 18% no-show rate, this single text is where much of the return comes from.","good");
+            clinicSays("BrightSmile Dental: Thank you — your appointment tomorrow at 9:30 AM is confirmed.");
+            sysNote("One tap, chair protected — and note the minimum-necessary wording: no treatment details. (The 18% no-show rate used in this demo is a fictional example, not the clinic\u2019s actual data.)","good");
             log("check","good","<b>Emma confirmed from the 24h reminder</b> — no staff time used.");
             state.remindersHandled++; renderAll();
           }},
           {label:"I need to reschedule",onClick:function(){ switchScenario("manage"); }}
         ]);
       });
-      log("bell","","<b>24-hour reminder sent</b> — Emma Wilson, cleaning with the hygienist.");
+      log("bell","","<b>24-hour reminder sent</b> — minimum-necessary wording, no treatment details.");
       renderFeed();
     }},
     {label:"2 hours before",run:function(){
       dayTag("2 hours before the appointment");
-      clinicSays("Hi Emma, see you at 9:30 AM today for your cleaning with Emily Wilson.\n\nBrightSmile Dental, Austin — parking is behind the clinic. Please arrive 10 minutes early if you have forms to update.",function(){
-        sysNote("Short, practical, and free of treatment details — date, time, and directions only.");
+      clinicSays("BrightSmile Dental: Your appointment is today at 9:30 AM. Reply YES to confirm or contact us to reschedule. Reply STOP to opt out.",function(){
+        sysNote("Minimum-necessary wording: clinic name, date/time, and how to confirm or reschedule — no treatment details, no clinician, no price.");
       });
       log("bell","","<b>2-hour reminder sent</b> — Emma Wilson.");
       renderFeed();
     }},
     {label:"After the visit",run:function(){
       dayTag("2 hours after the visit");
-      clinicSays("Hi Emma, thanks for coming in today. How was your visit with Emily?",function(){
+      clinicSays("BrightSmile Dental: Thanks for coming in today. How was your visit?",function(){
         quick.innerHTML=""; quick.className="quick";
         var row=document.createElement("div"); row.className="stars";
         for(var i=1;i<=5;i++){(function(n){
@@ -1573,16 +1609,16 @@
     }},
     {label:"If they don't show",run:function(){
       dayTag("Missed appointment · same afternoon");
-      clinicSays("Hi Emma, we missed you at your 9:30 AM cleaning today — hope everything is okay.\n\nWould you like to rebook? Emily has reserved cleaning slots this week, and it takes under a minute by text.",function(){
+      clinicSays("BrightSmile Dental: We missed you at your 9:30 AM appointment today — hope everything is okay. Reply here if you would like to rebook. Reply STOP to opt out.",function(){
         setQuick([
-          {label:"Rebook my cleaning",primary:true,onClick:function(){
-            clearQuick(); bubble("Rebook my cleaning","patient");
+          {label:"Rebook my appointment",primary:true,onClick:function(){
+            clearQuick(); bubble("Rebook my appointment","patient");
             flow={mode:"book",serviceId:"cleaning",dentistId:"hygienist"};
-            clinicSays("Of course — dental cleaning is with Emily Wilson (Mon/Wed/Fri 8 AM–4 PM). Which day suits you?",askDay);
+            clinicSays("Of course. Which day suits you?",askDay);
           }},
           {label:"Not right now",onClick:function(){
             clearQuick(); bubble("Not right now","patient");
-            clinicSays("No problem at all. We'll check in again in a few weeks. Take care, Emma.");
+            clinicSays("BrightSmile Dental: No problem at all. Contact us anytime to rebook.");
             log("bell","","<b>No-show follow-up declined for now</b> — gentle re-check scheduled, no nagging.");
             renderFeed();
           }}
@@ -1593,22 +1629,22 @@
     }},
     {label:"6-month recall",run:function(){
       dayTag("6 months later");
-      clinicSays("Hi Emma, this is BrightSmile Dental. It's been 6 months since your last cleaning with Emily — you're due for your next one.\n\nShall I show you Emily's reserved cleaning slots this week?",function(){
+      clinicSays("BrightSmile Dental: You are due for your next appointment. Reply here and we will show you available times. Reply STOP to opt out.",function(){
         setQuick([
           {label:"Yes, show me times",primary:true,onClick:function(){
             clearQuick(); bubble("Yes, show me times","patient");
             flow={mode:"book",serviceId:"cleaning",dentistId:"hygienist"};
             log("check","good","<b>Recall worked</b> — a lapsed patient rebooked from the 6-month text.");
             renderFeed();
-            clinicSays("Great to have you back, Emma. Which day suits you?",askDay);
+            clinicSays("Great — which day suits you?",askDay);
           }},
           {label:"Remind me next month",onClick:function(){
             clearQuick(); bubble("Remind me next month","patient");
-            clinicSays("Done — I'll check in next month. Reply STOP anytime to opt out.");
+            clinicSays("BrightSmile Dental: Done — we will check in next month. Reply STOP anytime to opt out.");
           }}
         ]);
       });
-      log("bell","","<b>6-month recall sent</b> — patients due for cleaning with the hygienist, automatically.");
+      log("bell","","<b>6-month recall sent</b> — minimum-necessary wording, no treatment details.");
       renderFeed();
     }}
   ];
@@ -1676,10 +1712,11 @@
     document.getElementById("block-reason").selectedIndex=0;
     refreshBlockTimes();
     document.getElementById("block-time").selectedIndex=0;
-    document.getElementById("roi-value").value="275";
+    document.getElementById("roi-value").value="140";
     document.getElementById("roi-extra").value="5";
     document.getElementById("roi-noshow").value="3";
     document.getElementById("roi-hours").value="12";
+    document.getElementById("roi-costs").value="75";
     updateRoi();
     flow={}; stagesBox.innerHTML="";
     switchScenario("book");
@@ -1726,25 +1763,29 @@
   /* ================= ROI calculator ================= */
   function money(n){ return "$"+Math.round(n).toLocaleString("en-US"); }
   function updateRoi(){
-    var value=+document.getElementById("roi-value").value;
+    var profit=+document.getElementById("roi-value").value;
     var extra=+document.getElementById("roi-extra").value;
     var noshow=+document.getElementById("roi-noshow").value;
     var hours=+document.getElementById("roi-hours").value;
-    document.getElementById("roi-value-out").textContent=money(value);
+    var costs=+document.getElementById("roi-costs").value;
+    document.getElementById("roi-value-out").textContent=money(profit);
     document.getElementById("roi-extra-out").textContent=extra;
     document.getElementById("roi-noshow-out").textContent=noshow;
     document.getElementById("roi-hours-out").textContent=hours+" hrs";
-    var gross=(extra+noshow)*value+hours*22;
-    var net=gross-500;
-    document.getElementById("roi-big").textContent=money(gross)+" estimated monthly value";
+    document.getElementById("roi-costs-out").textContent=money(costs);
+    var apptProfit=(extra+noshow)*profit;
+    var staffValue=hours*22;
+    var net=apptProfit+staffValue-500-costs;
+    document.getElementById("roi-big").textContent=money(net)+" estimated net monthly profit";
     document.getElementById("roi-detail").textContent=
-      "Against the $500 monthly fee, that is a net of "+money(net)+" — about "+(gross/500).toFixed(1)+"× the fee. "+
-      "("+extra+" extra + "+noshow+" saved appointments × "+money(value)+", plus "+hours+" staff hours × $22.)";
-    var be=500/value;
+      "("+extra+" extra + "+noshow+" saved completed appointments × "+money(profit)+" profit each, after treatment costs = "+money(apptProfit)+
+      "; plus "+hours+" staff hours saved × $22 = "+money(staffValue)+
+      "; minus the $500 monthly fee and "+money(costs)+" messaging / operating costs.) Profit, not collected revenue.";
+    var be=(500+costs)/profit;
     document.getElementById("roi-breakeven").textContent=
-      "Break-even: "+(be<1?"less than 1":be.toFixed(1))+" extra completed appointment"+(be===1?"":"s")+" per month at "+money(value)+" each cover"+(be===1?"s":"")+" the entire $500 fee.";
+      "Break-even: about "+be.toFixed(1)+" extra completed appointments per month at "+money(profit)+" profit each would cover the $500 fee plus "+money(costs)+" messaging / operating costs, before counting staff time saved.";
   }
-  ["roi-value","roi-extra","roi-noshow","roi-hours"].forEach(function(id){
+  ["roi-value","roi-extra","roi-noshow","roi-hours","roi-costs"].forEach(function(id){
     document.getElementById(id).addEventListener("input",updateRoi);
   });
 
@@ -1753,11 +1794,12 @@
     dayTag("Self-test A · Two patients, one slot, same moment");
     var alts=nextAlternatives("any",60,1,"whitening");
     if(!alts.length){
-      clinicSays("No whitening slot is free to race for — reset the demo and try again.");
+      clinicSays("No slot is free to race for — reset the demo and try again.");
       return;
     }
     var slot=alts[0], day=slot.day;
     state.selectedDay=day.key; renderAll();
+    sysNote("<b>Please note:</b> this demo simulates the race on one page. The live system will use server-side slot locking, and acceptance testing will include two separate devices booking the same slot at the same time.");
     sysNote("Both fictional patients — <b>Ava Brooks (512-555-0111)</b> and <b>Ben Ortiz (512-555-0122)</b> — are looking at the same <b>Teeth Whitening (60 min, $350)</b> slot: <b>"+day.full+" at "+fmtTime(slot.start)+"</b> with "+esc(dentistById(slot.dentistId).short)+".");
     later(function(){
       setQuick([{label:"Both tap “Reserve” at the same instant",primary:true,onClick:function(){
@@ -1776,7 +1818,7 @@
           flow.activeRef=winner.ref; state.manageRef=winner.ref; markSession(winner.ref); state.remindersHandled++;
           log("lock","good","<b>Simultaneous race resolved</b> — Ava Brooks locked "+day.short+" "+fmtTime(slot.start)+" ("+winner.ref+"); Ben Ortiz was refused the same slot and offered alternatives. Exactly one booking exists.");
           renderAll();
-          clinicSays("<b>Ava</b> — request received, your slot is reserved ("+winner.ref+"). Our receptionist will confirm it in Dentrix and text you.\n\n<b>Ben</b> — I'm sorry, that exact time was just reserved by another patient a split-second before yours, so I can't offer it. I won't double-book you. Here are the nearest real whitening times instead:",function(){
+          clinicSays("BrightSmile Dental (to Ava): Your appointment request for "+day.full+" at "+fmtTime(slot.start)+" has been received (reference "+winner.ref+"). We will text you once it is confirmed.\n\nBrightSmile Dental (to Ben): I'm sorry, that exact time was just reserved by another patient a split-second before yours, so I can't offer it. I won't double-book you. Here are the nearest real alternatives instead:",function(){
             sysNote("Test passed if: only Ava's booking exists on the dashboard/board, Ben was refused, and Ben is offered genuine alternatives below.","good");
             offerRaceAlternatives(slot);
           });
@@ -1845,17 +1887,18 @@
     later(function(){
       bubble("I'm so sorry — something urgent came up at work. I have to cancel today's whitening.","patient");
       later(function(){
-        clinicSays("I'm sorry to hear that, Liam — thanks for letting us know rather than just not showing up.\n\nJust to confirm, cancel your <b>Teeth Whitening today at "+fmtTime(b.start)+"</b> with "+esc(dentistById(b.dentistId).short)+"?\n\nAny late-cancellation policy is the clinic's own — the system itself charges nothing; it simply frees the slot and stops your reminders.",function(){
+        clinicSays("I'm sorry to hear that, Liam — thanks for letting us know rather than just not showing up.\n\nJust to confirm, cancel your <b>appointment today at "+fmtTime(b.start)+"</b> with "+esc(dentistById(b.dentistId).short)+"?\n\nAny late-cancellation policy is the clinic's own — the system itself charges nothing; it simply frees the slot and stops your reminders.",function(){
           setQuick([
             {label:"Yes, cancel it now",danger:true,onClick:function(){
               clearQuick(); bubble("Yes, cancel it now","patient");
               b.status="Cancelled"; state.remindersHandled+=2;
+              addDentrixTask("cancel",b,day,b.start,dentistById(b.dentistId).short);
               log("warn","warn","<b>Late cancellation handled</b> — Liam Chen cancelled ~90 minutes before his visit. Slot freed instantly, reminders stopped, waitlist offered the chair by text.");
               renderAll();
-              clinicSays("Cancelled, Liam — you won't get the 2-hour reminder or any further texts about this appointment.\n\nWe've offered the freed slot to the next patient on our waitlist. Whenever you're ready to rebook your whitening ($350, 60 min), just text us here.",function(){
-                sysNote("Test passed if: Liam's slot is green/available on the board again, his appointment shows as cancelled in the activity feed, and no reminder will be sent.","good");
+              clinicSays("BrightSmile Dental: Your appointment today at "+fmtTime(b.start)+" has been cancelled. You will not receive reminders for it. Contact us anytime to rebook.",function(){
+                sysNote("Test passed if: Liam\u2019s slot is green/available on the board again, no reminder will be sent, and the cancellation sits in <b>Needs attention</b> on the dashboard — original appointment to be removed in Dentrix — until the receptionist taps <b>Acknowledge</b>.","good");
                 setQuick([
-                  {label:"Rebook whitening",primary:true,onClick:function(){ switchScenario("book"); }},
+                  {label:"Rebook an appointment",primary:true,onClick:function(){ switchScenario("book"); }},
                   {label:"Run this test again",onClick:function(){
                     /* restore Liam for a repeat run */
                     b.status="Confirmed"; renderAll(); switchScenario("latecancel");
